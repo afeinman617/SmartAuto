@@ -191,7 +191,7 @@ export function GuestIllo() {
 }
 
 /* 05 · Flexible Workforce Solutions: demand bars rise and fall, the team scales with them */
-export function FlexIllo() {
+export function FlexIllo({ illustrative = "Illustrative" }: IlloProps) {
   const bars = [0, 1, 2, 3, 4, 5];
   const people = [
     [214, 84],
@@ -222,13 +222,16 @@ export function FlexIllo() {
         <Person key={i} x={x} y={y} color={i === 1 ? SKY : NAVY} scale={0.74} className={i >= 3 ? "illo-flex-person" : undefined} />
       ))}
       <text x="306" y="170" textAnchor="end" fontSize="9" fontFamily="var(--font-plex), sans-serif" fill="#5B616B">
-        Illustrative
+        {illustrative}
       </text>
     </svg>
   );
 }
 
-export const solutionIllustrations: Record<string, () => React.ReactElement> = {
+/** Translated text an illustration may show (only the flexible-workforce chart uses it). */
+export type IlloProps = { illustrative?: string };
+
+export const solutionIllustrations: Record<string, (props: IlloProps) => React.ReactElement> = {
   "vehicle-cleaning-preparation": CleaningIllo,
   "fleet-movement": FleetIllo,
   "inventory-support": InventoryIllo,

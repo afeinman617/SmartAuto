@@ -1,110 +1,72 @@
-// Central site data: navigation, solutions and routes.
+// Central site structure: solutions, navigation and routes. All visible text lives in the
+// dictionaries (src/i18n/en.ts, es.ts); these helpers merge structure + text for one locale.
 // Pages for these routes are built after the homepage is approved.
+import { href, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/en";
 
-export type Solution = {
-  slug: string;
-  title: string;
-  short: string;
-  /** Short button label */
-  cta: string;
-  /** What the final image for this solution should show (placeholder brief) */
-  imageBrief: string;
+export type SolutionSlug = keyof Dictionary["solutions"];
+
+type SolutionBase = {
+  slug: SolutionSlug;
   /** Designer card video (Array-style loop). Files go in public/media/solutions/. When set, it
-   *  replaces the animated stand-in illustration on the solution card. */
+   *  replaces the animated illustration on the solution card. */
   video?: { webm?: string; mp4?: string; poster?: string };
   /** Static card image (used when there is no video). Files go in public/media/illustrations/. */
   image?: { src: string };
   primary?: boolean;
 };
 
-export const solutions: Solution[] = [
-  {
-    slug: "vehicle-cleaning-preparation",
-    cta: "Explore Vehicle Cleaning",
-    title: "Vehicle Cleaning & Preparation",
-    short: "Interior and exterior cleaning, vacuuming, vehicle preparation and rental-ready production support.",
-    imageBrief: "Crew detailing vehicle interiors on a cleaning line",
-    primary: true,
-  },
-  {
-    slug: "fleet-movement",
-    cta: "Explore Fleet Movement",
-    title: "Fleet Movement",
-    short: "Vehicle shuttling, fleet transfers, ready-line staging, lot organization and repositioning.",
-    imageBrief: "Drivers staging vehicles on an airport ready line",
-    primary: true,
-  },
-  {
-    slug: "inventory-support",
-    cta: "Explore Inventory Support",
-    title: "Inventory Support",
-    short: "Vehicle counts, inventory verification, inspections and fleet organization.",
-    imageBrief: "Attendant counting and checking vehicles in a parking structure",
-  },
-  {
-    slug: "customer-guest-services",
-    cta: "Explore Guest Services",
-    title: "Customer & Guest Services",
-    short: "Customer greeting, directional assistance and other customer-facing operational support.",
-    imageBrief: "Greeter assisting a traveller at a rental facility",
-  },
-  {
-    slug: "flexible-workforce",
-    cta: "Explore Flexible Workforce",
-    title: "Flexible Workforce Solutions",
-    short: "Seasonal staffing, general labor, special projects and deployment as requirements change.",
-    imageBrief: "Seasonal team briefing at the start of a peak shift",
-  },
+const SOLUTIONS: SolutionBase[] = [
+  { slug: "vehicle-cleaning-preparation", primary: true },
+  { slug: "fleet-movement", primary: true },
+  { slug: "inventory-support" },
+  { slug: "customer-guest-services" },
+  { slug: "flexible-workforce" },
 ];
 
-export const solutionHref = (s: Solution) => `/solutions/${s.slug}`;
+export type Solution = SolutionBase & Dictionary["solutions"][SolutionSlug] & { href: string };
+
+export const getSolutions = (t: Dictionary, lang: Locale): Solution[] =>
+  SOLUTIONS.map((s) => ({ ...s, ...t.solutions[s.slug], href: href(lang, `/solutions/${s.slug}`) }));
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = {
   label: string;
   /** Intro panel: plain text with one highlighted phrase (Array-style split menu) */
-  intro: [string, string, string];
+  intro: string[];
   introHref: string;
   items: NavLink[];
 };
 
-export const nav: NavGroup[] = [
-  {
-    label: "Solutions",
-    intro: ["How Smart Auto Delivers ", "Results", " for Rental Operations"],
-    introHref: "/solutions",
-    items: solutions.map((s) => ({ label: s.title, href: solutionHref(s) })),
-  },
-  {
-    label: "Our Approach",
-    intro: ["How We ", "Manage", " Your Workforce"],
-    introHref: "/approach",
-    items: [
-      { label: "The Smart Auto Approach", href: "/approach" },
-      { label: "Flexible Workforce Model", href: "/approach#flexible-workforce" },
-      { label: "Performance & Accountability", href: "/approach#accountability" },
-    ],
-  },
-  {
-    label: "Company",
-    intro: ["Learn More ", "About", " Smart Auto"],
-    introHref: "/company",
-    items: [
-      { label: "About Smart Auto", href: "/company" },
-      { label: "Industries We Serve", href: "/company#industries" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    label: "Careers",
-    intro: ["Good Work Starts With ", "Good People", ""],
-    introHref: "/careers",
-    items: [
-      { label: "Open Positions", href: "/careers#positions" },
-      { label: "Why Work With Us", href: "/careers" },
-      { label: "Apply Now", href: "/careers#apply" },
-    ],
-  },
-];
+export const getNav = (t: Dictionary, lang: Locale): NavGroup[] => {
+  const h = (path: string) => href(lang, path);
+  const zip = (labels: string[], paths: string[]) => labels.map((label, i) => ({ label, href: h(paths[i]) }));
+  return [
+    {
+      label: t.nav.solutions.label,
+      intro: t.nav.solutions.intro,
+      introHref: h("/solutions"),
+      items: getSolutions(t, lang).map((s) => ({ label: s.title, href: s.href })),
+    },
+    {
+      label: t.nav.approach.label,
+      intro: t.nav.approach.intro,
+      introHref: h("/approach"),
+      items: zip(t.nav.approach.items, ["/approach", "/approach#flexible-workforce", "/approach#accountability"]),
+    },
+    {
+      label: t.nav.company.label,
+      intro: t.nav.company.intro,
+      introHref: h("/company"),
+      items: zip(t.nav.company.items, ["/company", "/company#industries", "/contact"]),
+    },
+    {
+      label: t.nav.careers.label,
+      intro: t.nav.careers.intro,
+      introHref: h("/careers"),
+      items: zip(t.nav.careers.items, ["/careers#positions", "/careers", "/careers#apply"]),
+    },
+  ];
+};
 
-export const contactHref = "/contact";
+export const legalPaths = ["/privacy", "/terms", "/accessibility"];

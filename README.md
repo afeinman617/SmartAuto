@@ -20,7 +20,7 @@ cd site
 npx next dev -p 3100
 ```
 
-Then open http://localhost:3100/
+Then open http://localhost:3100/ (redirects to /en or /es). Site text lives in `site/src/i18n/en.ts` and `es.ts`.
 
 ## Build
 

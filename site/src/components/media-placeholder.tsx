@@ -8,15 +8,17 @@ type Props = {
   tone?: "dark" | "light";
   className?: string;
   compact?: boolean;
+  /** Translated badge text, e.g. "Placeholder · Photo" / "Marcador · Foto" */
+  badge?: string;
 };
 
-export function MediaPlaceholder({ kind = "Photo", brief, tone = "light", className = "", compact = false }: Props) {
+export function MediaPlaceholder({ kind = "Photo", brief, tone = "light", className = "", compact = false, badge }: Props) {
   const dark = tone === "dark";
   const Icon = kind === "Video" ? PlayCircle : ImageIcon;
   return (
     <div
       role="img"
-      aria-label={`Placeholder ${kind.toLowerCase()}: ${brief}`}
+      aria-label={`${badge ?? `Placeholder · ${kind}`}: ${brief}`}
       className={`${/\babsolute\b/.test(className) ? "" : "relative"} flex flex-col items-center justify-center gap-2 overflow-hidden text-center ${
         dark
           ? "bg-[linear-gradient(135deg,#14306a,#081c49)] text-white/80"
@@ -29,7 +31,7 @@ export function MediaPlaceholder({ kind = "Photo", brief, tone = "light", classN
           dark ? "bg-accent text-navy" : "bg-navy text-white"
         }`}
       >
-        Placeholder · {kind}
+        {badge ?? `Placeholder · ${kind}`}
       </span>
       {!compact && <span className="max-w-[32ch] px-4 text-[13px] leading-snug">{brief}</span>}
     </div>
