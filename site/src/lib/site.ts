@@ -24,7 +24,6 @@ export const solutions: Solution[] = [
     title: "Vehicle Cleaning & Preparation",
     short: "Interior and exterior cleaning, vacuuming, vehicle preparation and rental-ready production support.",
     imageBrief: "Crew detailing vehicle interiors on a cleaning line",
-    image: { src: "/media/illustrations/vehicle-cleaning.webp" },
     primary: true,
   },
   {

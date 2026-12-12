@@ -1,6 +1,5 @@
 /*
-  Animated stand-in illustrations for the solution cards (Vehicle Cleaning uses a static
-  image instead, set in lib/site.ts) (Smart Auto palette).
+  Animated illustrations for the solution cards (Smart Auto palette).
   Pure SVG + CSS keyframes (see app/illustrations.css). Each element's base style is the
   "resting" frame, so reduced motion shows a complete static picture.
   Replace any of these with a designer video by adding `video` to the solution in lib/site.ts.
@@ -26,13 +25,111 @@ function Backdrop({ id }: { id: string }) {
   );
 }
 
-/* Logo-style person: round head + rounded shoulders, centred on (0,0) at the shoulders */
+/* Head-and-shoulders bust silhouette (drawn in-house in the style of the user's reference
+   image, which was a watermarked stock preview and can't be used as-is). Origin = base centre. */
 function Person({ x, y, color, scale = 1, className }: { x: number; y: number; color: string; scale?: number; className?: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`} className={className}>
-      <circle cx="0" cy="-14" r="8" fill={color} />
-      <path d="M-13 14 Q-13 -2 0 -2 Q13 -2 13 14 Z" fill={color} />
+      {/* head with ears */}
+      <path
+        d="M0 -31 C5.6 -31 8.2 -27 8.2 -21.5 C8.2 -19.6 8 -18 7.6 -16.6 C8.7 -16.9 9.4 -16 9.1 -14.6 C8.8 -13.1 8 -12.2 7 -12.3 C5.9 -8.6 3.3 -6.2 0 -6.2 C-3.3 -6.2 -5.9 -8.6 -7 -12.3 C-8 -12.2 -8.8 -13.1 -9.1 -14.6 C-9.4 -16 -8.7 -16.9 -7.6 -16.6 C-8 -18 -8.2 -19.6 -8.2 -21.5 C-8.2 -27 -5.6 -31 0 -31 Z"
+        fill={color}
+      />
+      {/* neck + shoulders */}
+      <path
+        d="M-4 -8 L4 -8 L4.4 -3.4 C9.5 -2.2 14.6 -0.6 16.4 3.2 C17.2 5 17.6 7.6 17.6 10 L-17.6 10 C-17.6 7.6 -17.2 5 -16.4 3.2 C-14.6 -0.6 -9.5 -2.2 -4.4 -3.4 Z"
+        fill={color}
+      />
     </g>
+  );
+}
+
+/* 01 · Vehicle Cleaning & Preparation: user-supplied silhouette (worker vacuuming a car),
+   split into car (navy) and worker + vacuum (sky): public/media/illustrations/
+   vehicle-cleaning-silhouette.png (456x350) + vehicle-cleaning-car-mask.png (car only, for the
+   shine). The source is cropped at left/right/bottom, so those edges fade into the card.
+   Motion: dust pulled into the nozzle, sparkles twinkle, a soft shine crosses the car.
+   Overlay coordinates are in the 456x350 image space. Keyframes: vc-* in app/illustrations.css. */
+const sparkle = (x: number, y: number, r: number) =>
+  `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
+
+export function CleaningIllo() {
+  return (
+    <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
+      <Backdrop id="vc" />
+      <defs>
+        <linearGradient id="vc-gx" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0.16" stopColor="#000" />
+          <stop offset="0.28" stopColor="#fff" />
+          <stop offset="0.72" stopColor="#fff" />
+          <stop offset="0.84" stopColor="#000" />
+        </linearGradient>
+        <linearGradient id="vc-gy" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.84" stopColor="#fff" />
+          <stop offset="0.97" stopColor="#000" />
+        </linearGradient>
+        <mask id="vc-fade-y" maskUnits="userSpaceOnUse" x="0" y="0" width="326" height="180">
+          <rect width="326" height="180" fill="url(#vc-gy)" />
+        </mask>
+        <mask id="vc-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="326" height="180">
+          <g mask="url(#vc-fade-y)">
+            <rect width="326" height="180" fill="url(#vc-gx)" />
+          </g>
+        </mask>
+        <mask id="vc-car" maskUnits="userSpaceOnUse" x="0" y="0" width="456" height="350" style={{ maskType: "alpha" }}>
+          <image href="/media/illustrations/vehicle-cleaning-car-mask.png" width="456" height="350" />
+        </mask>
+        <linearGradient id="vc-band" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      <g mask="url(#vc-fade)">
+        <g transform="translate(53.5 6) scale(0.48)">
+          <image href="/media/illustrations/vehicle-cleaning-silhouette.png" width="456" height="350" />
+          {/* soft shine across the car body only */}
+          <g mask="url(#vc-car)">
+            <polygon className="vc-shine" points="40,0 110,0 30,350 -40,350" fill="url(#vc-band)" />
+          </g>
+          {/* dust pulled into the nozzle (tip at about 330,228) */}
+          {[
+            [372, 250, 0],
+            [355, 262, 0.3],
+            [384, 236, 0.6],
+            [362, 244, 0.9],
+            [378, 258, 1.2],
+          ].map(([x, y, d]) => (
+            <circle
+              key={`d${x}-${y}`}
+              className="vc-dust"
+              style={{ animationDelay: `${d}s`, ["--dx" as string]: `${330 - x}px`, ["--dy" as string]: `${228 - y}px` }}
+              cx={x}
+              cy={y}
+              r="3.5"
+              fill="#8EA3BA"
+            />
+          ))}
+        </g>
+      </g>
+
+      {/* sparkles (card space, outside the fade) */}
+      {[
+        [96, 30, 6, SKY, 0],
+        [238, 52, 5, SKY, 0.8],
+        [70, 96, 4, NAVY, 1.6],
+        [262, 104, 4, SKY, 2.2],
+      ].map(([x, y, r, c, d]) => (
+        <path
+          key={`s${x}`}
+          className="vc-twinkle"
+          style={{ animationDelay: `${d}s`, transformOrigin: `${x}px ${y}px` }}
+          d={sparkle(x as number, y as number, r as number)}
+          fill={c as string}
+        />
+      ))}
+    </svg>
   );
 }
 
@@ -116,12 +213,12 @@ export function GuestIllo() {
 export function FlexIllo() {
   const bars = [0, 1, 2, 3, 4, 5];
   const people = [
-    [214, 74],
-    [244, 74],
-    [274, 74],
-    [214, 124],
-    [244, 124],
-    [274, 124],
+    [214, 84],
+    [244, 84],
+    [274, 84],
+    [214, 130],
+    [244, 130],
+    [274, 130],
   ];
   return (
     <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
@@ -141,7 +238,7 @@ export function FlexIllo() {
         />
       ))}
       {people.map(([x, y], i) => (
-        <Person key={i} x={x} y={y} color={i === 1 ? SKY : NAVY} scale={1.1} className={i >= 3 ? "illo-flex-person" : undefined} />
+        <Person key={i} x={x} y={y} color={i === 1 ? SKY : NAVY} scale={0.74} className={i >= 3 ? "illo-flex-person" : undefined} />
       ))}
       <text x="306" y="170" textAnchor="end" fontSize="9" fontFamily="var(--font-plex), sans-serif" fill="#5B616B">
         Illustrative
@@ -151,6 +248,7 @@ export function FlexIllo() {
 }
 
 export const solutionIllustrations: Record<string, () => React.ReactElement> = {
+  "vehicle-cleaning-preparation": CleaningIllo,
   "fleet-movement": FleetIllo,
   "inventory-support": InventoryIllo,
   "customer-guest-services": GuestIllo,

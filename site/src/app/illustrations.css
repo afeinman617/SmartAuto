@@ -7,6 +7,34 @@
   animation-play-state: paused !important;
 }
 
+/* 01 Vehicle cleaning (silhouette): shine, dust into the nozzle, sparkles */
+.vc-shine {
+  transform: translateX(600px);
+  animation: vc-shine 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes vc-shine {
+  0% { transform: translateX(-60px); }
+  45%, 100% { transform: translateX(560px); }
+}
+.vc-dust {
+  opacity: 0;
+  animation: vc-dust 1.5s ease-in infinite;
+}
+@keyframes vc-dust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; }
+}
+.vc-twinkle {
+  animation: vc-twinkle 2.8s ease-in-out infinite;
+}
+@keyframes vc-twinkle {
+  0%, 100% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(1.15); opacity: 1; }
+  55% { transform: scale(0.9); opacity: 0.85; }
+  80% { transform: scale(0.3); opacity: 0; }
+}
+
 /* 02 Fleet movement: GSAP MotionPath timeline in components/illustrations/fleet-illo.tsx */
 
 /* 03 Inventory: checks draw in, badges pop as each vehicle is counted */
