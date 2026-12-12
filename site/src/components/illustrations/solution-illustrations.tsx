@@ -5,6 +5,7 @@
   "resting" frame, so reduced motion shows a complete static picture.
   Replace any of these with a designer video by adding `video` to the solution in lib/site.ts.
 */
+import { FleetIllo } from "./fleet-illo";
 const NAVY = "#081C49";
 const SKY = "#00A3ED";
 const GRAPHITE = "#343840";
@@ -33,44 +34,6 @@ function Person({ x, y, color, scale = 1, className }: { x: number; y: number; c
       <circle cx="0" cy="-14" r="8" fill={color} />
       <path d="M-13 14 Q-13 -2 0 -2 Q13 -2 13 14 Z" fill={color} />
     </g>
-  );
-}
-
-/* 02 · Fleet Movement: a vehicle drives the lane and parks in the open stall */
-export function FleetIllo() {
-  const stallsX = [20, 64, 108, 152, 196, 240, 284];
-  const topParked = [0, 1, 2, 3, 5];
-  const bottomParked = [0, 2, 3, 4, 5];
-  const parked = (x: number, y: number, k: string) => (
-    <g key={k}>
-      <rect x={x + 7} y={y} width="30" height="44" rx="7" fill={NAVY} />
-      <rect x={x + 11} y={y + 8} width="22" height="8" rx="2" fill={SKY_LT} opacity="0.85" />
-    </g>
-  );
-  return (
-    <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
-      <Backdrop id="if" />
-      <rect x="0" y="76" width="326" height="28" fill="#DCE2E9" />
-      <line x1="0" y1="90" x2="326" y2="90" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="12 10" />
-      <g stroke="#FFFFFF" strokeWidth="2.5">
-        {stallsX.map((x) => (
-          <line key={`t${x}`} x1={x} y1="18" x2={x} y2="72" />
-        ))}
-        {stallsX.map((x) => (
-          <line key={`b${x}`} x1={x} y1="108" x2={x} y2="162" />
-        ))}
-      </g>
-      {topParked.map((i) => parked(stallsX[i], 24, `t${i}`))}
-      {bottomParked.map((i) => parked(stallsX[i], 114, `b${i}`))}
-      <rect className="illo-target" x="198" y="20" width="40" height="50" rx="6" fill="none" stroke={SKY} strokeWidth="2" strokeDasharray="5 4" />
-      {/* moving vehicle, drawn facing +x and centred on its own origin */}
-      <g className="illo-drive">
-        <rect x="-22" y="-14" width="44" height="28" rx="7" fill={SKY} />
-        <rect x="6" y="-10" width="8" height="20" rx="2" fill="#FFFFFF" opacity="0.85" />
-        <circle cx="21" cy="-9" r="1.8" fill="#FFFFFF" />
-        <circle cx="21" cy="9" r="1.8" fill="#FFFFFF" />
-      </g>
-    </svg>
   );
 }
 

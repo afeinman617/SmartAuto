@@ -4,9 +4,10 @@
 // Every animation should run inside gsap.matchMedia() with a reduced-motion branch
 // (see reference/design-system.md §8).
 import { gsap } from "gsap";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, useGSAP);
 
-export { gsap, ScrollTrigger, useGSAP };
+export { gsap, MotionPathPlugin, ScrollTrigger, useGSAP };

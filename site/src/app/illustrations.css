@@ -7,30 +7,7 @@
   animation-play-state: paused !important;
 }
 
-/* 02 Fleet movement: drive the lane, turn, park in the open stall */
-.illo-drive {
-  transform: translate(218px, 45px) rotate(-90deg);
-  animation: illo-drive 7s ease-in-out infinite;
-}
-@keyframes illo-drive {
-  0% { transform: translate(-40px, 90px) rotate(0deg); opacity: 0; }
-  5% { opacity: 1; }
-  40% { transform: translate(186px, 90px) rotate(0deg); }
-  48% { transform: translate(212px, 80px) rotate(-55deg); }
-  54% { transform: translate(218px, 62px) rotate(-90deg); }
-  60%, 86% { transform: translate(218px, 45px) rotate(-90deg); opacity: 1; }
-  94%, 100% { transform: translate(218px, 45px) rotate(-90deg); opacity: 0; }
-}
-.illo-target {
-  opacity: 0;
-  animation: illo-target 7s ease-in-out infinite;
-}
-@keyframes illo-target {
-  0%, 8% { opacity: 0; }
-  14%, 26%, 38%, 50% { opacity: 1; }
-  20%, 32%, 44% { opacity: 0.35; }
-  58%, 100% { opacity: 0; }
-}
+/* 02 Fleet movement: GSAP MotionPath timeline in components/illustrations/fleet-illo.tsx */
 
 /* 03 Inventory: checks draw in, badges pop as each vehicle is counted */
 .illo-check {
