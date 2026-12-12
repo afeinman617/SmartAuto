@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -192,13 +193,16 @@ export function AccountabilityBanner() {
               Explore Our Approach
             </PillLink>
           </div>
-          <div className="relative min-h-[220px]">
-            <MediaPlaceholder
-              kind="Photo"
-              tone="dark"
-              brief="Supervisor walking the ready line with a crew lead at shift start"
-              className="absolute inset-0"
+          <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[220px]">
+            <Image
+              src="/media/photos/supervisor-crew-lead-ready-line.jpg"
+              alt="A Smart Auto supervisor and crew lead walking the ready line while team members prepare vehicles"
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-cover object-[38%_center]"
             />
+            {/* soft blend from the navy panel into the photo on desktop */}
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-[#081c49] to-transparent md:block" />
           </div>
         </div>
       </div>

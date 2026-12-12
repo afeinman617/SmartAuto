@@ -90,7 +90,8 @@ Do not copy Array's code, assets, logo or copy.
 
 # Current Issues
 
-- Hero video and photos are placeholders; solution cards use animated stand-in illustrations until designer videos exist (brief for a motion designer: isometric scene in the brand palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster).
+- **Photos in use:** `site/public/media/photos/supervisor-crew-lead-ready-line.jpg` (supplied by the user 2026-12-12, original in `reference/`) in the Accountability banner. Note: the supervisor holds a tablet, which sits awkwardly with the no-technology-messaging decision; flagged to the user.
+- Hero video and remaining photos are placeholders; solution cards use animated stand-in illustrations until designer videos exist (brief for a motion designer: isometric scene in the brand palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster).
 - Footer contact details missing. App icon is a stand-in "SA" monogram until a designer icon / vector logo exists (logo is a raster PNG).
 - Nav links point to pages not built yet (404).
 
