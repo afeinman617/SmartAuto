@@ -35,52 +35,105 @@ function Person({ x, y, color, scale = 1, className }: { x: number; y: number; c
   );
 }
 
-/* 01 · Vehicle Cleaning & Preparation: shine sweeps across the car, sparkles and bubbles */
+/* 01 · Vehicle Cleaning & Preparation
+   Base art: the user-supplied illustration (public/media/illustrations/vehicle-cleaning.webp,
+   original in reference/). Animated overlay drawn in the image's own 1672x941 coordinates:
+   a light shine sweeps the car (screen blend, so white areas stay white), sparkles twinkle,
+   bubbles rise from the existing cluster, a glint circles under the hood cloth, and dust is
+   drawn into the vacuum nozzle. */
 export function CleaningIllo() {
-  const body =
-    "M58 128 L58 112 Q60 100 76 98 L110 94 L134 76 Q140 71 150 71 L200 71 Q210 71 218 78 L238 94 L262 98 Q272 100 272 112 L272 128 Z";
+  const carOutline =
+    "300,430 345,350 470,300 610,268 770,262 905,288 1050,360 1205,425 1312,505 1335,625 1300,705 1150,765 1000,825 870,835 760,800 620,705 420,625 315,545";
+  const sparkle = (x: number, y: number, r: number) =>
+    `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
   return (
-    <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
-      <Backdrop id="ic" />
+    <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className="size-full" aria-hidden="true">
+      <image href="/media/illustrations/vehicle-cleaning.webp" x="0" y="0" width="1672" height="941" />
       <defs>
-        <clipPath id="ic-car">
-          <path d={body} />
+        <clipPath id="ic2-car">
+          <polygon points={carOutline} />
         </clipPath>
+        <linearGradient id="ic2-band" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
       </defs>
-      <ellipse cx="165" cy="146" rx="118" ry="8" fill="#DCE2E9" />
-      <path d={body} fill={NAVY} />
-      <path d="M141 79 L131 94 L167 94 L167 79 Z" fill={SKY_LT} />
-      <path d="M173 79 L173 94 L227 94 L213 79 Z" fill={SKY_LT} />
-      <rect x="236" y="104" width="22" height="6" rx="3" fill={SKY} />
-      <g clipPath="url(#ic-car)">
-        {/* slanted band drawn as a polygon (a CSS transform would replace a skew attribute) */}
-        <polygon className="illo-shine" points="36,50 70,50 34,150 0,150" fill="#FFFFFF" opacity="0.5" />
+
+      {/* shine sweep over the car body */}
+      <g clipPath="url(#ic2-car)" style={{ mixBlendMode: "screen" }}>
+        <polygon className="ic2-shine" points="120,200 300,200 160,900 -20,900" fill="url(#ic2-band)" />
       </g>
-      {[100, 230].map((cx) => (
-        <g key={cx}>
-          <circle cx={cx} cy="130" r="15" fill={GRAPHITE} />
-          <circle cx={cx} cy="130" r="6" fill={PLAT} />
-        </g>
-      ))}
+
+      {/* twinkles on top of the existing sparkles, plus a few new glints */}
       {[
-        [122, 62, 0],
-        [252, 84, 0.7],
-        [196, 52, 1.4],
-      ].map(([x, y, d]) => (
+        [480, 235, 34, "#00A3ED", 0],
+        [985, 226, 30, "#081C49", 0.6],
+        [1028, 530, 26, "#FFFFFF", 1.1],
+        [996, 552, 16, "#FFFFFF", 1.6],
+        [1170, 600, 18, "#FFFFFF", 0.3],
+        [560, 300, 14, "#FFFFFF", 2.0],
+      ].map(([x, y, r, c, d]) => (
         <path
-          key={x}
-          className="illo-sparkle"
+          key={`${x}-${y}`}
+          className="ic2-twinkle"
           style={{ animationDelay: `${d}s`, transformOrigin: `${x}px ${y}px` }}
-          d={`M${x} ${y - 9} L${x + 2.5} ${y - 2.5} L${x + 9} ${y} L${x + 2.5} ${y + 2.5} L${x} ${y + 9} L${x - 2.5} ${y + 2.5} L${x - 9} ${y} L${x - 2.5} ${y - 2.5} Z`}
-          fill={SKY}
+          d={sparkle(x as number, y as number, r as number)}
+          fill={c as string}
         />
       ))}
+
+      {/* bubbles rising from the cluster above the roof */}
       {[
-        [70, 0],
-        [150, 0.9],
-        [285, 1.8],
-      ].map(([x, d]) => (
-        <circle key={x} className="illo-bubble" style={{ animationDelay: `${d}s` }} cx={x} cy="140" r="4" fill="none" stroke={SKY} strokeWidth="1.5" />
+        [742, 250, 22, 0],
+        [800, 262, 15, 0.8],
+        [705, 268, 12, 1.6],
+        [835, 245, 18, 2.3],
+      ].map(([x, y, r, d]) => (
+        <circle
+          key={`${x}`}
+          className="ic2-bubble"
+          style={{ animationDelay: `${d}s` }}
+          cx={x}
+          cy={y}
+          r={r}
+          fill="rgba(0,163,237,0.12)"
+          stroke="#00A3ED"
+          strokeWidth="4"
+        />
+      ))}
+
+      {/* glint circling under the cloth on the hood */}
+      <ellipse
+        className="ic2-wipe"
+        cx="1098"
+        cy="528"
+        rx="62"
+        ry="24"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="5"
+        strokeLinecap="round"
+        pathLength={1}
+      />
+
+      {/* dust drawn into the vacuum nozzle */}
+      {[
+        [720, 700, 0],
+        [700, 735, 0.35],
+        [745, 680, 0.7],
+        [690, 690, 1.05],
+        [735, 725, 1.4],
+      ].map(([x, y, d]) => (
+        <circle
+          key={`d${x}-${y}`}
+          className="ic2-dust"
+          style={{ animationDelay: `${d}s`, ["--dx" as string]: `${652 - (x as number)}px`, ["--dy" as string]: `${640 - (y as number)}px` }}
+          cx={x}
+          cy={y}
+          r="5"
+          fill="#9AA3AE"
+        />
       ))}
     </svg>
   );

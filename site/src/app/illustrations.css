@@ -7,32 +7,52 @@
   animation-play-state: paused !important;
 }
 
-/* 01 Vehicle cleaning: shine sweep, sparkles, rising bubbles */
-.illo-shine {
-  transform: translateX(400px);
-  animation: illo-shine 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+/* 01 Vehicle cleaning (image + overlay, coordinates in the 1672x941 artwork) */
+.ic2-shine {
+  transform: translateX(1900px);
+  animation: ic2-shine 4.2s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
-@keyframes illo-shine {
-  0% { transform: translateX(-80px); }
-  55%, 100% { transform: translateX(330px); }
+@keyframes ic2-shine {
+  0% { transform: translateX(200px); }
+  55%, 100% { transform: translateX(1400px); }
 }
-.illo-sparkle {
-  animation: illo-sparkle 2.1s ease-in-out infinite;
-}
-@keyframes illo-sparkle {
-  0%, 100% { transform: scale(0); opacity: 0; }
-  35% { transform: scale(1.15); opacity: 1; }
-  60% { transform: scale(0.9); opacity: 1; }
-  80% { transform: scale(0); opacity: 0; }
-}
-.illo-bubble {
+.ic2-twinkle {
   opacity: 0;
-  animation: illo-bubble 2.7s ease-out infinite;
+  animation: ic2-twinkle 2.6s ease-in-out infinite;
 }
-@keyframes illo-bubble {
-  0% { transform: translateY(0); opacity: 0; }
+@keyframes ic2-twinkle {
+  0%, 100% { transform: scale(0.6); opacity: 0; }
+  30% { transform: scale(1.25); opacity: 1; }
+  55% { transform: scale(0.95); opacity: 0.9; }
+  80% { transform: scale(0.6); opacity: 0; }
+}
+.ic2-bubble {
+  opacity: 0;
+  animation: ic2-bubble 3.2s ease-out infinite;
+}
+@keyframes ic2-bubble {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
   15% { opacity: 1; }
-  100% { transform: translateY(-46px); opacity: 0; }
+  100% { transform: translateY(-190px) scale(1.05); opacity: 0; }
+}
+.ic2-wipe {
+  stroke-dasharray: 0.35 0.65;
+  opacity: 0;
+  animation: ic2-wipe 1.8s linear infinite;
+}
+@keyframes ic2-wipe {
+  0% { stroke-dashoffset: 0; opacity: 0; }
+  15%, 75% { opacity: 0.9; }
+  100% { stroke-dashoffset: -2; opacity: 0; }
+}
+.ic2-dust {
+  opacity: 0;
+  animation: ic2-dust 1.75s ease-in infinite;
+}
+@keyframes ic2-dust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  20% { opacity: 0.9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.4); opacity: 0; }
 }
 
 /* 02 Fleet movement: drive the lane, turn, park in the open stall */
