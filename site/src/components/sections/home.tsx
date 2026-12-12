@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { MediaPlaceholder } from "../media-placeholder";
+import { SolutionMedia } from "../solution-media";
 import { IconTile } from "../ui/icon-tile";
 import { PillLink } from "../ui/pill-link";
 import { SectionHeading } from "../ui/section-heading";
@@ -255,7 +256,7 @@ export function Solutions() {
               data-reveal
               className="flex w-full flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_10px_30px_rgba(8,28,73,0.08)] ring-1 ring-line/70 sm:w-[calc(50%-8px)] lg:w-[326px]"
             >
-              <MediaPlaceholder kind="Illustration" brief={s.imageBrief} className="h-[180px]" />
+              <SolutionMedia solution={s} className="h-[180px]" />
               <div className="flex flex-1 flex-col p-5">
                 <h3 className="text-[20px] font-medium tracking-[-0.02em] text-navy">
                   {s.title}

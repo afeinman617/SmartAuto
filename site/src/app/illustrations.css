@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Animated solution-card illustrations (components/illustrations/).
+   Base styles = resting frame (what reduced-motion visitors see); keyframes animate from it.
+   Everything pauses unless the card is on screen (IlloFrame sets data-playing="true").
+   ========================================================================== */
+.illo:not([data-playing="true"]) * {
+  animation-play-state: paused !important;
+}
+
+/* 01 Vehicle cleaning: shine sweep, sparkles, rising bubbles */
+.illo-shine {
+  transform: translateX(400px);
+  animation: illo-shine 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@keyframes illo-shine {
+  0% { transform: translateX(-80px); }
+  55%, 100% { transform: translateX(330px); }
+}
+.illo-sparkle {
+  animation: illo-sparkle 2.1s ease-in-out infinite;
+}
+@keyframes illo-sparkle {
+  0%, 100% { transform: scale(0); opacity: 0; }
+  35% { transform: scale(1.15); opacity: 1; }
+  60% { transform: scale(0.9); opacity: 1; }
+  80% { transform: scale(0); opacity: 0; }
+}
+.illo-bubble {
+  opacity: 0;
+  animation: illo-bubble 2.7s ease-out infinite;
+}
+@keyframes illo-bubble {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-46px); opacity: 0; }
+}
+
+/* 02 Fleet movement: drive the lane, turn, park in the open stall */
+.illo-drive {
+  transform: translate(218px, 45px) rotate(-90deg);
+  animation: illo-drive 7s ease-in-out infinite;
+}
+@keyframes illo-drive {
+  0% { transform: translate(-40px, 90px) rotate(0deg); opacity: 0; }
+  5% { opacity: 1; }
+  40% { transform: translate(186px, 90px) rotate(0deg); }
+  48% { transform: translate(212px, 80px) rotate(-55deg); }
+  54% { transform: translate(218px, 62px) rotate(-90deg); }
+  60%, 86% { transform: translate(218px, 45px) rotate(-90deg); opacity: 1; }
+  94%, 100% { transform: translate(218px, 45px) rotate(-90deg); opacity: 0; }
+}
+.illo-target {
+  opacity: 0;
+  animation: illo-target 7s ease-in-out infinite;
+}
+@keyframes illo-target {
+  0%, 8% { opacity: 0; }
+  14%, 26%, 38%, 50% { opacity: 1; }
+  20%, 32%, 44% { opacity: 0.35; }
+  58%, 100% { opacity: 0; }
+}
+
+/* 03 Inventory: checks draw in, badges pop, scan beam sweeps */
+.illo-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: illo-check 5s ease-out infinite;
+}
+@keyframes illo-check {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  10% { stroke-dashoffset: 0; }
+  85% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.illo-badge {
+  animation: illo-badge 5s ease-out infinite;
+}
+@keyframes illo-badge {
+  0% { transform: scale(0); opacity: 0; }
+  8% { transform: scale(1.15); opacity: 1; }
+  12% { transform: scale(1); }
+  83% { transform: scale(1); opacity: 1; }
+  93%, 100% { transform: scale(0.6); opacity: 0; }
+}
+.illo-scan {
+  opacity: 0;
+  animation: illo-scan 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes illo-scan {
+  0% { transform: translateX(0); opacity: 0; }
+  6% { opacity: 0.75; }
+  55% { transform: translateX(142px); opacity: 0.75; }
+  62%, 100% { transform: translateX(142px); opacity: 0; }
+}
+
+/* 04 Guest services: arm points, sign arrow nudges, bubble pops */
+.illo-point {
+  animation: illo-point 3.2s ease-in-out infinite;
+}
+@keyframes illo-point {
+  0%, 100% { transform: rotate(18deg); }
+  30%, 70% { transform: rotate(-6deg); }
+}
+.illo-nudge {
+  animation: illo-nudge 1.6s ease-in-out infinite;
+}
+@keyframes illo-nudge {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(5px); }
+}
+.illo-bubble-pop {
+  animation: illo-bubble-pop 3.2s ease-out infinite;
+}
+@keyframes illo-bubble-pop {
+  0%, 18% { transform: scale(0); opacity: 0; }
+  28% { transform: scale(1.08); opacity: 1; }
+  34%, 78% { transform: scale(1); opacity: 1; }
+  88%, 100% { transform: scale(0.7); opacity: 0; }
+}
+
+/* 05 Flexible workforce: demand bars wave, extra team members join at peaks */
+.illo-bar {
+  transform: scaleY(0.7);
+  animation: illo-bar 4.2s ease-in-out infinite;
+}
+@keyframes illo-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.illo-flex-person {
+  animation: illo-flex-person 4.2s ease-in-out infinite;
+}
+@keyframes illo-flex-person {
+  0%, 15%, 100% { opacity: 0.18; }
+  40%, 70% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .illo * {
+    animation: none !important;
+  }
+}

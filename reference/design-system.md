@@ -54,6 +54,10 @@ Derived for accessibility: `accent-ink` **#0080BD** for accent words on light ba
 
 `RevealOnScroll` matches Array's cards (measured 2026-12-12): start opacity 0 and 30px lower; on entering the viewport (IntersectionObserver, like Framer Motion `whileInView`) fade + rise over 0.5s `power2.out`, staggered 0.12s **within each row of sibling cards only** (rows entering together start together), once. Rendered inside each page, not the layout, so it starts after that page hydrates. Hidden start state is CSS (`html.js [data-reveal]`) with a 2.5s failsafe. Add `data-reveal` to any element to animate it.
 
+## Card media
+
+Array-style looping card videos via `CardVideo` (lazy, plays only on screen). Until designer videos exist, each solution card shows an animated SVG stand-in in the brand palette (one motion idea per service, 2–7 s loops, paused off screen, static under reduced motion). Commission brief: isometric scene, Smart Auto palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster frame.
+
 ## Content rules
 
 No fabricated stats, testimonials, client logos or capabilities. Approach steps and accountability/technology items are "to confirm". Every missing asset is a `MediaPlaceholder` with a brief of what the final asset should show.

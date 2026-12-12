@@ -48,6 +48,9 @@ Next.js 16.5 (App Router, `src/`), React 19.3, TypeScript, Tailwind CSS 4.3, in 
 - `site/src/lib/site.ts`: solutions (title, one-liner, short CTA label, image brief) and the four nav groups (intro text with highlighted phrase + links). Header, footer and homepage read from here.
 - Components: `AnnouncementBar`, `SiteHeader` (blur on a sibling layer so the fixed mobile panel isn't trapped), `SiteFooter`, `sections/home.tsx` (all homepage sections), `ui/PillLink`, `ui/IconTile`, `ui/SectionHeading`, `WordRotator`, `RevealOnScroll`, `MediaPlaceholder`, `Logo` (official logo via next/image; light + on-dark versions in `public/brand/`).
 - Reveal (`components/reveal.tsx`, rendered in `page.tsx`): CSS hides `[data-reveal]` once `html.js` is set; an IntersectionObserver fades each element up (30px, 0.5s, power2.out) the moment it enters view, staggering 0.12s only among siblings, matching Array's timing (measured). Must live inside each page so it runs after that page hydrates (in the layout it mutated un-hydrated nodes). A global stagger across everything entering at once caused ~0.85s delays after fast scrolls; per-group stagger fixed it.
+- **Solution card media** (`components/solution-media.tsx`): designer video if `video` is set on the solution in `lib/site.ts`, else an animated stand-in illustration, else a placeholder. Array's product cards (checked 2026-12-12) are looping WebM videos of isometric illustrations: muted/loop/playsInline, preload none, lazy-loaded near the viewport, paused off screen, no hover effect.
+  - `CardVideo` reproduces that behaviour (verified with a test clip: no request until near, plays when visible, pauses when away, never autoplays with reduced motion). **To add a video:** put `<slug>.webm` / `.mp4` / `-poster.jpg` in `site/public/media/solutions/` and add `video: { webm, mp4, poster }` to that solution.
+  - Stand-in illustrations (`components/illustrations/`, keyframes in `app/illustrations.css`): cleaning = shine sweep + sparkles + bubbles; fleet = car drives the lane and parks in the open stall; inventory = checklist ticks + badges + scan beam; guest services = greeter points, bubble pops, sign arrow nudges; flexible workforce = demand bars wave, extra team members join at peaks (labelled Illustrative). Pure SVG/CSS; `IlloFrame` pauses them off screen; reduced motion shows a static resting frame.
 - Footer year is a literal (Next 16 flags `new Date()` during prerender).
 
 # External Services
@@ -81,7 +84,7 @@ Do not copy Array's code, assets, logo or copy.
 
 # Current Issues
 
-- All imagery, the hero video and client logos are placeholders.
+- Hero video, photos and client logos are placeholders; solution cards use animated stand-in illustrations until designer videos exist (brief for a motion designer: isometric scene in the brand palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster).
 - Footer contact details missing. App icon is a stand-in "SA" monogram until a designer icon / vector logo exists (logo is a raster PNG).
 - Nav links point to pages not built yet (404).
 

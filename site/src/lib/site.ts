@@ -9,6 +9,9 @@ export type Solution = {
   cta: string;
   /** What the final image for this solution should show (placeholder brief) */
   imageBrief: string;
+  /** Designer card video (Array-style loop). Files go in public/media/solutions/. When set, it
+   *  replaces the animated stand-in illustration on the solution card. */
+  video?: { webm?: string; mp4?: string; poster?: string };
   primary?: boolean;
 };
 
