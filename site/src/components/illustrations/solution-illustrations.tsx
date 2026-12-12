@@ -69,7 +69,7 @@ export function CleaningIllo() {
         </linearGradient>
       </defs>
 
-      <g transform="translate(13 18) scale(0.1691)">
+      <g transform="translate(38.8 30) scale(0.14)">
         <image href="/media/illustrations/vehicle-cleaning-silhouette.webp" width="1774" height="887" />
         {/* soft shine across the car body only */}
         <g mask="url(#vc-car)">
@@ -97,10 +97,10 @@ export function CleaningIllo() {
 
       {/* sparkles (card space) */}
       {[
-        [70, 28, 6, SKY, 0],
-        [210, 20, 5, SKY, 0.8],
-        [300, 62, 4, NAVY, 1.6],
-        [30, 70, 4, SKY, 2.2],
+        [78, 40, 6, SKY, 0],
+        [206, 30, 5, SKY, 0.8],
+        [288, 70, 4, NAVY, 1.6],
+        [46, 82, 4, SKY, 2.2],
       ].map(([x, y, r, c, d]) => (
         <path
           key={`s${x}`}
