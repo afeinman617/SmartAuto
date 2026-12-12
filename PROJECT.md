@@ -12,7 +12,7 @@ Website.
 
 # Current Status
 
-**Step 7 of the brief's process: navigation + hero built, awaiting user approval (2026-12-12).** Nothing else on the homepage is built yet (a labelled "awaiting approval" note sits below the hero). Verified at 1440 and 390: no console errors or hydration warnings, no horizontal scroll, mega-menu opens on hover/click/Enter and closes on Escape/blur with focus returned, mobile overlay + Solutions accordion work, reduced motion shows the final state with no movement.
+**Full homepage rebuilt to mirror arraycorp.com (2026-12-12)** after the user rejected the editorial v0.1 hero ("mimic Array's website almost exactly"). 13 sections in Array's order (see `reference/design-system.md` v0.2), Array-style header with four split dropdowns, mobile menu, footer. Verified at 1440 and 390: no console or hydration errors, no horizontal scroll, dropdowns open on hover/click/Enter and close on Escape, mobile accordions work, reduced motion shows everything static. Awaiting user review.
 
 # Requirements
 
@@ -28,11 +28,11 @@ Rental car executives, airport managers, city managers, regional operations mana
 
 # Design Direction
 
-`reference/design-system.md` (v0.1): ivory/carbon with a single lime accent, Inter Tight display + Inter body + Geist Mono labels, 12-col grid, 2px radius (no pills, no rounded cards), documentary imagery, GSAP motion behind `gsap.matchMedia` with reduced-motion branches.
+`reference/design-system.md` **v0.2**: mirrors Array's layout, components, IBM Plex Sans typography and interactions; navy base with Smart Auto lime accent (instead of Array's gold); Smart Auto copy, temporary wordmark and labelled placeholders for all imagery, logos and figures. v0.1 (editorial ivory/carbon) is in git history.
 
 # Pages
 
-Only `/` (hero). Nav links already point to planned routes, which 404 until built: `/solutions`, `/solutions/<slug>` ×5, `/approach`, `/company`, `/careers`, `/contact`.
+Only `/` (full homepage). Nav links already point to planned routes, which 404 until built: `/solutions`, `/solutions/<slug>` ×5, `/approach`, `/company`, `/careers`, `/contact`.
 
 # Framework
 
@@ -40,15 +40,15 @@ Next.js 16.5 (App Router, `src/`), React 19.3, TypeScript, Tailwind CSS 4.3, in 
 
 # Dependencies
 
-`gsap` 3.15 + `@gsap/react` (useGSAP). Fonts via `next/font/google` (self-hosted at build). No icon library yet (arrow/chevron are inline SVG).
+`gsap` 3.15 + `@gsap/react`, `lucide-react` (icons, used for the Array-style icon tiles and chevrons). IBM Plex Sans via `next/font/google`.
 
 # Architecture Decisions
 
-- `site/src/app/globals.css`: Tailwind `@theme` tokens (colours, fonts, ease, radius) + utilities `shell`, `grid-12`, `label-mono`, `display-xl`, `display-m`, `body-l`, `.link-draw`, `.line-mask`.
-- `site/src/lib/site.ts`: nav + solutions data (titles, one-liners, slugs, placeholder image briefs). Menus, hero index and future pages read from here.
-- `site/src/lib/gsap.ts`: single GSAP import point (registers ScrollTrigger + useGSAP).
-- Components: `SiteHeader` (desktop split mega-menu: intro left, numbered links centre, preview right following hover/focus; full-width, clip-path reveal, scrim; mobile full-screen carbon overlay), `Hero` (3-line statement, line 2 indented one column, lime highlighter on "better", 16:9 media frame rising beside "operations." on desktop and bleeding off the right edge, solutions index as the hero base; accepts a `video` prop for the future hero film), `MediaPlaceholder`, `ButtonLink`/`Arrow`, `Wordmark` (temporary: square mark + "Smart Auto").
-- Hero FOUC guard: inline script in `layout.tsx` adds `html.js` (+ a 2.5 s failsafe `hero-ready`); CSS hides `[data-hero-intro]` until GSAP adds `hero-ready`. `<html suppressHydrationWarning>` because of that script.
+- `site/src/app/globals.css`: `@theme` tokens + `container-site`, `h-hero`, `h-section`, `.hero-field` (pastel colour field), marquee and reveal CSS.
+- `site/src/lib/site.ts`: solutions (title, one-liner, short CTA label, image brief) and the four nav groups (intro text with highlighted phrase + links). Header, footer and homepage read from here.
+- Components: `AnnouncementBar`, `SiteHeader` (blur on a sibling layer so the fixed mobile panel isn't trapped), `SiteFooter`, `sections/home.tsx` (all homepage sections), `ui/PillLink`, `ui/IconTile`, `ui/SectionHeading`, `WordRotator`, `RevealOnScroll`, `MediaPlaceholder`, `Wordmark`.
+- Reveal: CSS hides `[data-reveal]` once `html.js` is set by an inline script; GSAP batch-reveals them, starting two frames after `load` (starting earlier mutated not-yet-hydrated nodes and caused hydration warnings). Failsafe removes `html.js` after 2.5 s if GSAP never runs.
+- Footer year is a literal (Next 16 flags `new Date()` during prerender).
 
 # External Services
 
@@ -60,7 +60,8 @@ From the brief only: services and their descriptions, navigation structure, audi
 
 # Important Decisions
 
-- **2026-12-12, design direction:** Array's live site (captured that day) is a conventional SaaS layout (gradient hero, rounded icon cards, pills, IBM Plex Sans) that conflicts with the brief's avoid list. User chose: **the brief's editorial direction leads; Array contributes structure/UX only** (split mega-menu, text + media hero, positioning, section order, animated headline, footer IA). See `reference/design-system.md` §2.
+- **2026-12-12, design direction (second decision, supersedes the first):** after seeing v0.1 the user asked to mimic Array almost exactly. v0.2 mirrors Array's structure and style; brand, copy and imagery stay Smart Auto's own; no invented stats/logos/testimonials (placeholders).
+- **2026-12-12, design direction (first decision, superseded):** Array's live site (captured that day) is a conventional SaaS layout (gradient hero, rounded icon cards, pills, IBM Plex Sans) that conflicts with the brief's avoid list. User chose: **the brief's editorial direction leads; Array contributes structure/UX only** (split mega-menu, text + media hero, positioning, section order, animated headline, footer IA). See `reference/design-system.md` §2.
 - Stack per brief §11 (Next.js + TS + Tailwind + GSAP).
 - Palette refinement: added `stone-ink` #5C605B for AA body text (brief's stone #797D78 is 3.9:1 on ivory); lime never used as text on ivory.
 
@@ -79,12 +80,14 @@ Do not copy Array's code, assets, logo or copy.
 
 # Current Issues
 
-- All imagery is placeholder (hero video, five solution previews).
-- Wordmark is temporary until the official logo arrives.
+- All imagery, the hero video and client logos are placeholders.
+- Wordmark is temporary; footer contact details missing.
+- Nav links point to pages not built yet (404).
+- Accent colour is lime (user may prefer Array's gold; asked 2026-12-12).
 
 # Next Tasks
 
-1. **User approval of nav + hero** (brief step 7). Apply feedback.
-2. Homepage sections 2–10 (brief §8) in the approved language.
-3. Additional pages (solutions ×5, approach, company, careers, contact) and the contact form with real validation + an identified backend integration.
-4. Responsiveness / accessibility / performance pass (Lighthouse), SEO metadata per page, OG image.
+1. User review of the Array-style homepage; apply feedback (incl. accent colour choice).
+2. Inner pages in the same style: solutions ×5, approach, company, careers, contact (form with real validation; backend integration identified, not simulated).
+3. Real content from the client: logo, photos/video, contact details, confirmed process and capabilities.
+4. Lighthouse / accessibility pass, per-page metadata, OG image.

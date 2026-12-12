@@ -1,150 +1,111 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Smart Auto design tokens (rules + rationale: reference/design-system.md)
+   Smart Auto design tokens, v0.2 (Array-mirroring layout; see
+   reference/design-system.md). Navy base + Smart Auto lime accent.
    ========================================================================== */
 @theme {
-  --color-ivory: #f4f3ed;
-  --color-ivory-2: #ebeae2;
-  --color-carbon: #171917;
-  --color-carbon-2: #222522;
-  --color-lime: #b8f34a;
-  --color-stone: #797d78;      /* decorative / large text only (3.9:1 on ivory) */
-  --color-stone-ink: #5c605b;  /* muted body text on ivory (AA) */
-  --color-line: #d7d6cd;
-  --color-line-dark: #343834;
+  --color-navy: #0a2254;        /* headings, primary buttons, nav text */
+  --color-navy-deep: #08133f;   /* footer / dark banner ends */
+  --color-ink: #221f1f;         /* body text */
+  --color-muted: #475569;       /* secondary text */
+  --color-accent: #a3e635;      /* fills: announcement + banner buttons, arrow badges */
+  --color-accent-ink: #4d7c0f;  /* accent words in headings on light (AA large) */
+  --color-accent-tint: #f3fbe4; /* icon tiles */
+  --color-accent-line: #d6efa8;
+  --color-navy-tint: #eef3fb;
+  --color-navy-line: #d5e0f2;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-line: #e5e9f0;
 
-  --font-display: var(--font-inter-tight), "Helvetica Neue", Arial, sans-serif;
-  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
 
-  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --radius-xs: 2px;
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgba(10, 34, 84, 0.04), 0 8px 24px rgba(10, 34, 84, 0.06);
+  --shadow-pill: 0 6px 18px rgba(10, 34, 84, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 2px 6px rgba(10, 34, 84, 0.08), 0 10px 24px rgba(10, 34, 84, 0.08);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Layout + type primitives used across components */
-@utility shell {
+@utility container-site {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1240px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 4vw, 56px);
+  padding-inline: 20px;
 }
-@utility label-mono {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.3;
+@utility h-hero {
+  font-size: clamp(2rem, 3.4vw, 2.875rem); /* 46px desktop */
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
-@utility display-xl {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(3.5rem, 9.6vw, 10.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-}
-@utility display-m {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.875rem, 3.4vw, 3.5rem);
-  line-height: 1.05;
+@utility h-section {
+  font-size: clamp(1.625rem, 2.3vw, 2rem); /* 32px desktop */
+  line-height: 1.2;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
-@utility body-l {
-  font-size: clamp(1.125rem, 1.3vw, 1.3125rem);
-  line-height: 1.55;
-  letter-spacing: -0.005em;
-}
-@utility grid-12 {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: clamp(16px, 1.7vw, 24px);
-}
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
 html {
-  background: var(--color-ivory);
-  color: var(--color-carbon);
+  background: #fff;
+  color: var(--color-ink);
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
 }
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-::selection {
-  background: var(--color-lime);
-  color: var(--color-carbon);
 }
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-navy);
   outline-offset: 3px;
-  border-radius: 1px;
 }
 html.is-locked {
   overflow: hidden;
 }
 
-/* Underline that draws left to right on hover/focus (text links, nav) */
-.link-draw {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.35s var(--ease-expo);
-}
-.link-draw:hover,
-.link-draw:focus-visible,
-.link-draw[aria-expanded="true"],
-.link-draw[aria-current="page"] {
-  background-size: 100% 1px;
+/* Hero: soft colour field (pastel light) like Array's, tuned to navy/lime */
+.hero-field {
+  background:
+    radial-gradient(38% 55% at 18% 18%, rgba(196, 181, 253, 0.45), transparent 70%),
+    radial-gradient(30% 45% at 44% 8%, rgba(125, 211, 252, 0.45), transparent 70%),
+    radial-gradient(35% 50% at 82% 14%, rgba(199, 210, 254, 0.55), transparent 70%),
+    radial-gradient(40% 50% at 70% 85%, rgba(217, 249, 157, 0.35), transparent 70%),
+    linear-gradient(#f8fafc, #f1f5f9);
 }
 
-/* Masked line for headline reveals (inner span is animated by GSAP) */
-.line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em; /* keep descenders inside the mask */
-  margin-bottom: -0.06em;
+/* Logo strip marquee (content rendered twice; second copy aria-hidden) */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
 }
-.line-mask > span {
-  display: block;
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
-
-/* Hero intro: hidden only while JS is about to animate it (html.js is set by an inline
-   script; GSAP adds .hero-ready; a 2.5s failsafe in the same script reveals it anyway). */
-@media (prefers-reduced-motion: no-preference) {
-  html.js:not(.hero-ready) [data-hero-intro] {
-    visibility: hidden;
-  }
+@keyframes marquee {
+  to { transform: translateX(-50%); }
 }
 
-/* Placeholder illustration: one vehicle travelling the ready-line lane */
-.ready-line-car {
-  animation: ready-line-drive 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-@keyframes ready-line-drive {
-  0% { transform: translateX(-220px); }
-  55%, 100% { transform: translateX(1640px); }
+/* Scroll reveal: hidden start state only once JS has marked the page */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ready-line-car {
-    animation: none;
-    transform: translateX(690px);
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
-  html:focus-within {
-    scroll-behavior: auto;
+  .marquee-track {
+    animation: none;
   }
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }

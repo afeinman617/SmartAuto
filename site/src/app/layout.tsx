@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter, Inter_Tight } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
+import { AnnouncementBar } from "@/components/announcement-bar";
+import { RevealOnScroll } from "@/components/reveal";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-// Open-source stand-ins for Helvetica Now / Neue Haas Grotesk (design-system.md §4)
-const interTight = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], weight: ["500", "600"] });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"] });
+// Same open-source family Array uses (design-system.md v0.2)
+const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: {
@@ -18,33 +19,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f3ed",
+  themeColor: "#ffffff",
 };
 
-// Marks JS as available before first paint so the hero can stay hidden until its intro
-// animation starts; the timeout is a failsafe if hydration never happens.
-const jsFlag = `document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('hero-ready')},2500);`;
+// Marks JS as available before first paint, so [data-reveal] content can start hidden and
+// fade in on scroll. If GSAP never runs, the failsafe removes the flag after 2.5 s.
+const jsFlag = `document.documentElement.classList.add('js');setTimeout(function(){if(!window.__revealReady)document.documentElement.classList.remove('js')},2500);`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the inline script adds classes to <html> before hydration
-    <html
-      lang="en"
-      className={`${interTight.variable} ${inter.variable} ${geistMono.variable}`}
-      suppressHydrationWarning
-    >
+    // suppressHydrationWarning: the inline script adds a class to <html> before hydration
+    <html lang="en" className={plex.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
-      <body className="min-h-dvh bg-ivory text-carbon">
+      <body className="min-h-dvh bg-white text-ink">
         <a
           href="#main"
-          className="label-mono fixed left-4 top-4 z-[60] -translate-y-20 bg-carbon px-4 py-3 text-ivory transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-[60] -translate-y-24 rounded-md bg-navy px-4 py-3 text-sm font-semibold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
+        <AnnouncementBar />
         <SiteHeader />
         <main id="main">{children}</main>
+        <SiteFooter />
+        <RevealOnScroll />
       </body>
     </html>
   );

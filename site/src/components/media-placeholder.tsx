@@ -1,33 +1,37 @@
-// Clearly labelled stand-in for photography/video Smart Auto doesn't have yet.
-// `brief` states exactly what the final asset should show, so it can be commissioned.
+import { ImageIcon, PlayCircle } from "lucide-react";
+
+// Clearly labelled stand-in for photography/video/illustration Smart Auto doesn't have yet.
+// `brief` states what the final asset should show, so it can be commissioned or licensed.
 type Props = {
-  kind?: "Photo" | "Video";
+  kind?: "Photo" | "Video" | "Illustration" | "Logo";
   brief: string;
   tone?: "dark" | "light";
   className?: string;
-  children?: React.ReactNode; // optional illustration layer
+  compact?: boolean;
 };
 
-export function MediaPlaceholder({ kind = "Photo", brief, tone = "dark", className = "", children }: Props) {
+export function MediaPlaceholder({ kind = "Photo", brief, tone = "light", className = "", compact = false }: Props) {
   const dark = tone === "dark";
+  const Icon = kind === "Video" ? PlayCircle : ImageIcon;
   return (
     <div
       role="img"
       aria-label={`Placeholder ${kind.toLowerCase()}: ${brief}`}
-      className={`${/\babsolute\b/.test(className) ? "" : "relative"} isolate overflow-hidden ${dark ? "bg-carbon-2 text-ivory" : "bg-ivory-2 text-carbon"} ${className}`}
+      className={`${/\babsolute\b/.test(className) ? "" : "relative"} flex flex-col items-center justify-center gap-2 overflow-hidden text-center ${
+        dark
+          ? "bg-[linear-gradient(135deg,#1c2a4a,#0b1430)] text-white/80"
+          : "bg-[repeating-linear-gradient(135deg,#eef2f7_0_12px,#e8edf4_12px_24px)] text-muted"
+      } ${className}`}
     >
-      {children}
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-4 sm:p-5">
-        <span className={`label-mono inline-flex items-center gap-2 ${dark ? "text-lime" : "text-carbon"}`}>
-          <span aria-hidden="true" className={`size-1.5 ${dark ? "bg-lime" : "bg-carbon"}`} />
-          Placeholder · {kind}
-        </span>
-      </div>
-      <p
-        className={`label-mono pointer-events-none absolute inset-x-0 bottom-0 max-w-[46ch] p-4 normal-case tracking-[0.02em] sm:p-5 ${dark ? "text-ivory/70" : "text-stone-ink"}`}
+      <Icon aria-hidden="true" className={compact ? "size-5 opacity-60" : "size-8 opacity-60"} strokeWidth={1.4} />
+      <span
+        className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] ${
+          dark ? "bg-accent text-navy" : "bg-navy text-white"
+        }`}
       >
-        Final asset: {brief}
-      </p>
+        Placeholder · {kind}
+      </span>
+      {!compact && <span className="max-w-[32ch] px-4 text-[13px] leading-snug">{brief}</span>}
     </div>
   );
 }
