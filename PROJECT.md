@@ -60,10 +60,14 @@ None yet. Contact form backend (email/CRM) will need configuring when the contac
 
 # Confirmed Information
 
-From the brief only: services and their descriptions, navigation structure, audience, suggested headlines. Nothing about company size, locations, clients, process or technology is confirmed.
+From the brief: services and their descriptions, navigation structure, audience, suggested headlines.
+
+**Clients (confirmed by the user 2026-12-12):** Avis Budget Group and Sixt, the only two. Not shown on the site (user decision: removed the client-logo strip). Naming or showing their logos publicly would also need their permission.
+ Nothing about company size, locations, clients, process or technology is confirmed.
 
 # Important Decisions
 
+- **2026-12-12, client logos removed:** Smart Auto has two clients (Avis Budget Group, Sixt), too few for an Array-style logo strip, so the strip was removed; the homepage goes hero → "A Workforce That Adapts With Demand."
 - **2026-12-12, no technology messaging:** user asked to remove anything about managing through technology. Removed the inventory illustration's scanner beam and the "handheld" / "tablet" photo briefs; nothing else on the site referenced technology.
 - **2026-12-12, brand:** user supplied the official logo and palette (Midnight Navy #081C49, Sky Blue #00A3ED, Graphite #343840, Platinum #E8EDF2, White). Replaced the temporary wordmark and the lime accent. Sky Blue is too light for text on white, so accent words use a derived deeper sky #0080BD.
 - **2026-12-12, design direction (second decision, supersedes the first):** after seeing v0.1 the user asked to mimic Array almost exactly. v0.2 mirrors Array's structure and style; brand, copy and imagery stay Smart Auto's own; no invented stats/logos/testimonials (placeholders).
@@ -86,7 +90,7 @@ Do not copy Array's code, assets, logo or copy.
 
 # Current Issues
 
-- Hero video, photos and client logos are placeholders; solution cards use animated stand-in illustrations until designer videos exist (brief for a motion designer: isometric scene in the brand palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster).
+- Hero video and photos are placeholders; solution cards use animated stand-in illustrations until designer videos exist (brief for a motion designer: isometric scene in the brand palette, 6–10 s seamless loop, no text, WebM + MP4 ~1300×720 + poster).
 - Footer contact details missing. App icon is a stand-in "SA" monogram until a designer icon / vector logo exists (logo is a raster PNG).
 - Nav links point to pages not built yet (404).
 

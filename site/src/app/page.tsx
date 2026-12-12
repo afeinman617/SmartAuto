@@ -7,7 +7,6 @@ import {
   FlexibleWorkforce,
   Hero,
   Industries,
-  LogoStrip,
   Partnership,
   Positioning,
   Solutions,
@@ -18,7 +17,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <LogoStrip />
       <FlexibleWorkforce />
       <Challenge />
       <Approach />

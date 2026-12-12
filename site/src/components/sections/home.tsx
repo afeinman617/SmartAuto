@@ -76,37 +76,6 @@ export function Hero() {
   );
 }
 
-const LOGO_SLOTS = Array.from({ length: 8 }, (_, i) => i);
-function LogoRow({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <ul className="flex shrink-0 items-center gap-6 pr-6" aria-hidden={hidden || undefined}>
-      {LOGO_SLOTS.map((i) => (
-        <li key={i}>
-          <MediaPlaceholder kind="Logo" brief="Client logo" compact className="h-[72px] w-[184px] rounded-[10px]" />
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/* 2 · Logo strip: placeholders until approved client logos exist (no invented clients) */
-export function LogoStrip() {
-  return (
-    <section aria-labelledby="logos-title" className="bg-white py-10">
-      <h2 id="logos-title" className="px-5 text-center text-[20px] font-semibold tracking-[-0.015em] text-navy">
-        Built for Rental Car, Airport and Fleet Operations
-      </h2>
-      <div className="marquee mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-        <div className="marquee-track">
-          <LogoRow />
-          <LogoRow hidden />
-        </div>
-      </div>
-      <p className="mt-4 text-center text-[12px] text-muted">Client logos shown as placeholders until approved logos are supplied.</p>
-    </section>
-  );
-}
-
 /* 3 · Flexible workforce: animated heading + four cards (Array's stat row, without invented numbers) */
 export function FlexibleWorkforce() {
   const cards = [

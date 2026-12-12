@@ -10,12 +10,12 @@ Code source of truth: `site/src/app/globals.css` (`@theme`), `site/src/lib/site.
 |---|---|
 | Section order, grid widths (1240px container), spacing (80px section padding, 74/60 on the stats band) | Logo (official, supplied), all copy, all imagery |
 | IBM Plex Sans (same open-source family), sizes: hero 46/55 w600, section 32/38 w600, body 16/24 | Brand palette: Midnight Navy / Sky Blue / Graphite / Platinum (not Array's gold) |
-| Announcement bar, sticky translucent header, split dropdown panels with chevrons, navy pill CTA | No client logos, statistics or testimonials (placeholders instead) |
+| Announcement bar, sticky translucent header, split dropdown panels with chevrons, navy pill CTA | No client logos, statistics or testimonials |
 | Pastel colour-field hero with a rounded video card | No source code, assets or text taken from Array |
 | Rounded white cards (14px), tinted icon tiles, white shadowed pills inside cards | |
 | Dark gradient promo banner, two-column list cards, image cards with caption + round arrow badge | |
 | Gradient CTA box with grid lines, navy gradient footer with accent column headings | |
-| Logo marquee, rotating accent word in a heading, cards fading up on scroll | |
+| Rotating accent word in a heading, cards fading up on scroll | |
 
 ## Brand assets
 
@@ -38,7 +38,7 @@ Derived for accessibility: `accent-ink` **#0080BD** for accent words on light ba
 
 1. Announcement bar → "Peak season is coming. Is your workforce ready?"
 2. Hero → "The Workforce Behind **Better Operations**" + video card (placeholder) + Explore Our Solutions / Let's Talk
-3. Logo marquee → "Built for Rental Car, Airport and Fleet Operations" (logo placeholders)
+3. ~~Logo marquee~~ removed 2026-12-12 (only two clients: Avis Budget Group, Sixt)
 4. Stats band → "A Workforce That [Flexes/Scales/Adapts] With Demand." with four scenario cards (no invented numbers)
 5. "Measurement problem" cards → "Rental Operations Have a **Workforce** Problem"
 6. PBA system cards → The Smart Auto Approach, 5 steps (to confirm with client)

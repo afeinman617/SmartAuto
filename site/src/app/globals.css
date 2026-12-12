@@ -77,19 +77,6 @@ html.is-locked {
     linear-gradient(#f4f6f9, #e8edf2);
 }
 
-/* Logo strip marquee (content rendered twice; second copy aria-hidden) */
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
 /* Scroll reveal: hidden start state only once JS has marked the page */
 html.js [data-reveal] {
   opacity: 0;
@@ -100,9 +87,6 @@ html.js [data-reveal] {
   html.js [data-reveal] {
     opacity: 1;
     transform: none;
-  }
-  .marquee-track {
-    animation: none;
   }
   *,
   *::before,
