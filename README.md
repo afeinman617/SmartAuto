@@ -1,23 +1,35 @@
 # Smart Auto
 
-Website project for Smart Auto. Details to come.
+Corporate website for Smart Auto, an automotive workforce solutions company (rental car, airport and fleet operations).
 
 ## Technology
 
-Not selected yet.
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP 3 (+ ScrollTrigger, `@gsap/react`). The app lives in `site/`.
 
 ## Setup
 
-_To be filled once a framework is chosen._
+```
+cd site
+npm install
+```
 
 ## Develop locally
 
-_Dev command TBD._
+```
+cd site
+npx next dev -p 3100
+```
+
+Then open http://localhost:3100/
 
 ## Build
 
-_Build command TBD._
+```
+cd site
+npm run build && npm start
+```
 
 ## Environment notes
 
-Configuration goes in `.env` (never committed). This file lists only variable names, never values.
+- Next 16 has breaking changes from older versions: see `site/AGENTS.md` and the bundled docs in `site/node_modules/next/dist/docs/`.
+- Configuration goes in `site/.env.local` (never committed). This file lists only variable names, never values. None are needed yet; the contact form integration will add some.
