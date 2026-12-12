@@ -47,7 +47,7 @@ Next.js 16.5 (App Router, `src/`), React 19.3, TypeScript, Tailwind CSS 4.3, in 
 - `site/src/app/globals.css`: `@theme` tokens + `container-site`, `h-hero`, `h-section`, `.hero-field` (pastel colour field), marquee and reveal CSS.
 - `site/src/lib/site.ts`: solutions (title, one-liner, short CTA label, image brief) and the four nav groups (intro text with highlighted phrase + links). Header, footer and homepage read from here.
 - Components: `AnnouncementBar`, `SiteHeader` (blur on a sibling layer so the fixed mobile panel isn't trapped), `SiteFooter`, `sections/home.tsx` (all homepage sections), `ui/PillLink`, `ui/IconTile`, `ui/SectionHeading`, `WordRotator`, `RevealOnScroll`, `MediaPlaceholder`, `Wordmark`.
-- Reveal: CSS hides `[data-reveal]` once `html.js` is set by an inline script; GSAP batch-reveals them, starting two frames after `load` (starting earlier mutated not-yet-hydrated nodes and caused hydration warnings). Failsafe removes `html.js` after 2.5 s if GSAP never runs.
+- Reveal (`components/reveal.tsx`, rendered in `page.tsx`): CSS hides `[data-reveal]` once `html.js` is set; an IntersectionObserver fades each element up (30px, 0.5s, power2.out) the moment it enters view, staggering 0.12s only among siblings, matching Array's timing (measured). Must live inside each page so it runs after that page hydrates (in the layout it mutated un-hydrated nodes). A global stagger across everything entering at once caused ~0.85s delays after fast scrolls; per-group stagger fixed it.
 - Footer year is a literal (Next 16 flags `new Date()` during prerender).
 
 # External Services

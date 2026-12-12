@@ -92,7 +92,7 @@ html.is-locked {
 /* Scroll reveal: hidden start state only once JS has marked the page */
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(30px);
 }
 
 @media (prefers-reduced-motion: reduce) {

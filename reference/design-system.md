@@ -50,7 +50,7 @@ Code source of truth: `site/src/app/globals.css` (`@theme`), `site/src/lib/site.
 
 ## Motion
 
-`RevealOnScroll` (GSAP ScrollTrigger batch, fade-up 24px, 0.8s, 0.08s stagger) starts two frames after `load` so it never touches nodes during hydration; initial hidden state is CSS (`html.js [data-reveal]`), with a 2.5s failsafe. Marquee is CSS. `WordRotator` cycles every 2.4s. Dropdowns: 300ms fade/slide. All motion off under `prefers-reduced-motion`.
+`RevealOnScroll` matches Array's cards (measured 2026-12-12): start opacity 0 and 30px lower; on entering the viewport (IntersectionObserver, like Framer Motion `whileInView`) fade + rise over 0.5s `power2.out`, staggered 0.12s **within each row of sibling cards only** (rows entering together start together), once. Rendered inside each page, not the layout, so it starts after that page hydrates. Hidden start state is CSS (`html.js [data-reveal]`) with a 2.5s failsafe. Add `data-reveal` to any element to animate it.
 
 ## Content rules
 

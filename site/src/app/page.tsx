@@ -1,3 +1,4 @@
+import { RevealOnScroll } from "@/components/reveal";
 import {
   AccountabilityBanner,
   Approach,
@@ -27,6 +28,8 @@ export default function Home() {
       <Positioning />
       <Partnership />
       <CtaBox />
+      {/* inside the page so reveals start after this content hydrates */}
+      <RevealOnScroll />
     </>
   );
 }
