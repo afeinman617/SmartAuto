@@ -63,14 +63,11 @@ export function InventoryIllo() {
           />
         </g>
       ))}
-      {/* vehicle row being counted */}
+      {/* vehicle row being counted: front-view car from the user-supplied silhouette
+          (public/media/illustrations/car-front-navy.png, 240x182) */}
       {[176, 222, 268].map((x, i) => (
         <g key={x}>
-          <rect x={x - 18} y="104" width="36" height="20" rx="6" fill={NAVY} />
-          <rect x={x - 11} y="96" width="20" height="12" rx="4" fill={NAVY} />
-          <rect x={x - 8} y="99" width="14" height="6" rx="2" fill={SKY_LT} />
-          <circle cx={x - 10} cy="125" r="5" fill={GRAPHITE} />
-          <circle cx={x + 10} cy="125" r="5" fill={GRAPHITE} />
+          <image href="/media/illustrations/car-front-navy.png" x={x - 19} y="106.2" width="38" height="28.8" />
           <g className="illo-badge" style={{ animationDelay: `${0.8 + i * 0.6}s`, transformOrigin: `${x}px 78px` }}>
             <circle cx={x} cy="78" r="9" fill={SKY} />
             <path d={`M${x - 4} ${78} L${x - 1} ${81} L${x + 4.5} ${75}`} fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
