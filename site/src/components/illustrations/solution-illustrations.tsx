@@ -44,12 +44,13 @@ function Person({ x, y, color, scale = 1, className }: { x: number; y: number; c
   );
 }
 
-/* 01 · Vehicle Cleaning & Preparation: user-supplied silhouette (worker vacuuming a car),
-   split into car (navy) and worker + vacuum (sky): public/media/illustrations/
-   vehicle-cleaning-silhouette.png (456x350) + vehicle-cleaning-car-mask.png (car only, for the
-   shine). The source is cropped at left/right/bottom, so those edges fade into the card.
-   Motion: dust pulled into the nozzle, sparkles twinkle, a soft shine crosses the car.
-   Overlay coordinates are in the 456x350 image space. Keyframes: vc-* in app/illustrations.css. */
+/* 01 · Vehicle Cleaning & Preparation: user-supplied silhouette of a worker vacuuming a car
+   (full version, original reference/vehicle-cleaning-silhouette-full-original.png), split by
+   connected regions into car (navy) and worker + vacuum (sky):
+   public/media/illustrations/vehicle-cleaning-silhouette.webp + vehicle-cleaning-car-mask.webp
+   (car only, used to keep the shine on the car). Motion: dust pulled into the nozzle,
+   sparkles twinkle, a soft shine crosses the car. Overlay coordinates are in the source's
+   1774x887 space. Keyframes: vc-* in app/illustrations.css. */
 const sparkle = (x: number, y: number, r: number) =>
   `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
 
@@ -58,68 +59,48 @@ export function CleaningIllo() {
     <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
       <Backdrop id="vc" />
       <defs>
-        <linearGradient id="vc-gx" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0.16" stopColor="#000" />
-          <stop offset="0.28" stopColor="#fff" />
-          <stop offset="0.72" stopColor="#fff" />
-          <stop offset="0.84" stopColor="#000" />
-        </linearGradient>
-        <linearGradient id="vc-gy" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0.84" stopColor="#fff" />
-          <stop offset="0.97" stopColor="#000" />
-        </linearGradient>
-        <mask id="vc-fade-y" maskUnits="userSpaceOnUse" x="0" y="0" width="326" height="180">
-          <rect width="326" height="180" fill="url(#vc-gy)" />
-        </mask>
-        <mask id="vc-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="326" height="180">
-          <g mask="url(#vc-fade-y)">
-            <rect width="326" height="180" fill="url(#vc-gx)" />
-          </g>
-        </mask>
-        <mask id="vc-car" maskUnits="userSpaceOnUse" x="0" y="0" width="456" height="350" style={{ maskType: "alpha" }}>
-          <image href="/media/illustrations/vehicle-cleaning-car-mask.png" width="456" height="350" />
+        <mask id="vc-car" maskUnits="userSpaceOnUse" x="0" y="0" width="1774" height="887" style={{ maskType: "alpha" }}>
+          <image href="/media/illustrations/vehicle-cleaning-car-mask.webp" width="1774" height="887" />
         </mask>
         <linearGradient id="vc-band" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#fff" stopOpacity="0.45" />
+          <stop offset="0.5" stopColor="#fff" stopOpacity="0.4" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>
 
-      <g mask="url(#vc-fade)">
-        <g transform="translate(53.5 6) scale(0.48)">
-          <image href="/media/illustrations/vehicle-cleaning-silhouette.png" width="456" height="350" />
-          {/* soft shine across the car body only */}
-          <g mask="url(#vc-car)">
-            <polygon className="vc-shine" points="40,0 110,0 30,350 -40,350" fill="url(#vc-band)" />
-          </g>
-          {/* dust pulled into the nozzle (tip at about 330,228) */}
-          {[
-            [372, 250, 0],
-            [355, 262, 0.3],
-            [384, 236, 0.6],
-            [362, 244, 0.9],
-            [378, 258, 1.2],
-          ].map(([x, y, d]) => (
-            <circle
-              key={`d${x}-${y}`}
-              className="vc-dust"
-              style={{ animationDelay: `${d}s`, ["--dx" as string]: `${330 - x}px`, ["--dy" as string]: `${228 - y}px` }}
-              cx={x}
-              cy={y}
-              r="3.5"
-              fill="#8EA3BA"
-            />
-          ))}
+      <g transform="translate(13 18) scale(0.1691)">
+        <image href="/media/illustrations/vehicle-cleaning-silhouette.webp" width="1774" height="887" />
+        {/* soft shine across the car body only */}
+        <g mask="url(#vc-car)">
+          <polygon className="vc-shine" points="120,0 360,0 120,887 -120,887" fill="url(#vc-band)" />
         </g>
+        {/* dust pulled into the nozzle (tip at about 1097,614) */}
+        {[
+          [1190, 640, 0],
+          [1165, 668, 0.3],
+          [1215, 600, 0.6],
+          [1178, 585, 0.9],
+          [1222, 650, 1.2],
+        ].map(([x, y, d]) => (
+          <circle
+            key={`d${x}-${y}`}
+            className="vc-dust"
+            style={{ animationDelay: `${d}s`, ["--dx" as string]: `${1097 - x}px`, ["--dy" as string]: `${614 - y}px` }}
+            cx={x}
+            cy={y}
+            r="11"
+            fill="#8EA3BA"
+          />
+        ))}
       </g>
 
-      {/* sparkles (card space, outside the fade) */}
+      {/* sparkles (card space) */}
       {[
-        [96, 30, 6, SKY, 0],
-        [238, 52, 5, SKY, 0.8],
-        [70, 96, 4, NAVY, 1.6],
-        [262, 104, 4, SKY, 2.2],
+        [70, 28, 6, SKY, 0],
+        [210, 20, 5, SKY, 0.8],
+        [300, 62, 4, NAVY, 1.6],
+        [30, 70, 4, SKY, 2.2],
       ].map(([x, y, r, c, d]) => (
         <path
           key={`s${x}`}

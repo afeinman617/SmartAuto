@@ -9,12 +9,12 @@
 
 /* 01 Vehicle cleaning (silhouette): shine, dust into the nozzle, sparkles */
 .vc-shine {
-  transform: translateX(600px);
+  transform: translateX(2200px);
   animation: vc-shine 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
 }
 @keyframes vc-shine {
-  0% { transform: translateX(-60px); }
-  45%, 100% { transform: translateX(560px); }
+  0% { transform: translateX(-300px); }
+  45%, 100% { transform: translateX(2000px); }
 }
 .vc-dust {
   opacity: 0;
