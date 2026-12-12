@@ -32,14 +32,7 @@
   93%, 100% { transform: scale(0.6); opacity: 0; }
 }
 
-/* 04 Guest services: arm points, sign arrow nudges, bubble pops */
-.illo-point {
-  animation: illo-point 3.2s ease-in-out infinite;
-}
-@keyframes illo-point {
-  0%, 100% { transform: rotate(18deg); }
-  30%, 70% { transform: rotate(-6deg); }
-}
+/* 04 Guest services: sign arrow nudges, bubble pops */
 .illo-nudge {
   animation: illo-nudge 1.6s ease-in-out infinite;
 }

@@ -8,7 +8,6 @@
 import { FleetIllo } from "./fleet-illo";
 const NAVY = "#081C49";
 const SKY = "#00A3ED";
-const GRAPHITE = "#343840";
 const PLAT = "#E8EDF2";
 const SKY_LT = "#B8E4F9";
 const LINE = "#CBD4E3";
@@ -79,36 +78,35 @@ export function InventoryIllo() {
   );
 }
 
-/* 04 · Customer & Guest Services: greeter points the way, sign arrow nudges */
+/* 04 · Customer & Guest Services: greeter (user-supplied standing silhouette, sky) welcomes
+   a traveller (user-supplied silhouette with suitcase, navy, mirrored to face the greeter).
+   A speech bubble with a direction arrow pops and the overhead sign arrow nudges.
+   Images: public/media/illustrations/greeter-sky.png (98x300), traveler-navy.png (161x300). */
 export function GuestIllo() {
   return (
     <svg viewBox="0 0 326 180" className="size-full" aria-hidden="true">
       <Backdrop id="ig" />
-      <line x1="20" y1="150" x2="306" y2="150" stroke="#DCE2E9" strokeWidth="2" />
+      <line x1="20" y1="152" x2="306" y2="152" stroke="#DCE2E9" strokeWidth="2" />
       {/* overhead direction sign */}
-      <line x1="248" y1="10" x2="248" y2="28" stroke={LINE} strokeWidth="2" />
-      <rect x="196" y="28" width="104" height="32" rx="7" fill={NAVY} />
-      <rect x="208" y="38" width="20" height="12" rx="3" fill="#FFFFFF" opacity="0.9" />
+      <line x1="266" y1="4" x2="266" y2="16" stroke={LINE} strokeWidth="2" />
+      <rect x="222" y="16" width="88" height="28" rx="7" fill={NAVY} />
+      <rect x="232" y="25" width="16" height="10" rx="3" fill="#FFFFFF" opacity="0.9" />
       <g className="illo-nudge">
-        <path d="M242 44 H278 M270 37 L278 44 L270 51" fill="none" stroke={SKY} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M258 30 H290 M283 24 L290 30 L283 36" fill="none" stroke={SKY} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      {/* greeter (sky, like the logo's centre figure) with pointing arm */}
-      <g className="illo-point" style={{ transformOrigin: "136px 104px" }}>
-        <line x1="136" y1="104" x2="160" y2="90" stroke={SKY} strokeWidth="7" strokeLinecap="round" />
-      </g>
-      <Person x={124} y={112} color={SKY} scale={1.6} />
-      <rect x="112" y="134" width="24" height="16" rx="4" fill={SKY} />
-      {/* guest with suitcase */}
-      <Person x={208} y={116} color={NAVY} scale={1.45} />
-      <rect x="197" y="136" width="22" height="14" rx="4" fill={NAVY} />
-      <rect x="226" y="118" width="20" height="30" rx="4" fill={GRAPHITE} />
-      <rect x="232" y="112" width="8" height="7" rx="2" fill="none" stroke={GRAPHITE} strokeWidth="2" />
-      {/* speech bubble */}
-      <g className="illo-bubble-pop" style={{ transformOrigin: "100px 66px" }}>
-        <rect x="70" y="36" width="56" height="30" rx="9" fill="#FFFFFF" stroke={SKY_LT} strokeWidth="1.5" />
-        <path d="M96 66 L100 74 L106 66 Z" fill="#FFFFFF" stroke={SKY_LT} strokeWidth="1.5" strokeLinejoin="round" />
-        <rect x="95" y="64" width="12" height="3" fill="#FFFFFF" />
-        <path d="M84 51 H110 M104 45 L110 51 L104 57" fill="none" stroke={SKY} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {/* floor shadows */}
+      <ellipse cx="113" cy="152" rx="22" ry="3.5" fill="#DCE2E9" />
+      <ellipse cx="197" cy="152" rx="30" ry="3.5" fill="#DCE2E9" />
+      {/* greeter (faces right) */}
+      <image href="/media/illustrations/greeter-sky.png" x="96.6" y="52" width="32.7" height="100" />
+      {/* traveller, mirrored to face the greeter */}
+      <image href="/media/illustrations/traveler-navy.png" x="171.2" y="56" width="51.5" height="96" transform="translate(394 0) scale(-1 1)" />
+      {/* speech bubble from the greeter */}
+      <g className="illo-bubble-pop" style={{ transformOrigin: "136px 47px" }}>
+        <rect x="128" y="16" width="50" height="27" rx="8" fill="#FFFFFF" stroke={SKY_LT} strokeWidth="1.5" />
+        <path d="M134 42 L131 50 L141 42 Z" fill="#FFFFFF" stroke={SKY_LT} strokeWidth="1.5" strokeLinejoin="round" />
+        <rect x="133.5" y="40" width="7" height="3" fill="#FFFFFF" />
+        <path d="M140 29.5 H164 M158 24 L164 29.5 L158 35" fill="none" stroke={SKY} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </g>
     </svg>
   );
