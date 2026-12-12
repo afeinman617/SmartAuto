@@ -37,7 +37,7 @@ export const solutions: Solution[] = [
     cta: "Explore Inventory Support",
     title: "Inventory Support",
     short: "Vehicle counts, inventory verification, inspections and fleet organization.",
-    imageBrief: "Attendant verifying vehicles with a handheld in a parking structure",
+    imageBrief: "Attendant counting and checking vehicles in a parking structure",
   },
   {
     slug: "customer-guest-services",

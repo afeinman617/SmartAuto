@@ -20,7 +20,7 @@ Starts minimal on purpose. Add framework structure only after a framework is cho
 
 - Framework selected (2026-12-12): Next.js + TypeScript + Tailwind + GSAP, per the brief. Don't add packages that aren't needed.
 - Follow `reference/brief.md` and `reference/design-system.md`. Build in approval steps (nav + hero first, then the rest of the homepage, then pages).
-- Missing photos/video = `MediaPlaceholder` with a brief of the final asset. No invented stats, clients, testimonials or capabilities.
+- Missing photos/video = `MediaPlaceholder` with a brief of the final asset. No invented stats, clients, testimonials or capabilities. No technology-based management messaging (timekeeping/GPS/reporting tech, tablets, scanners).
 - Keep project-specific assets (logos, customer files, mockups) inside this project — not in Claude HOME or `Shared/`.
 - Never store passwords, API keys, or credentials in `README.md` or `PROJECT.md`. Use `.env` files (git-ignored) and document only variable names.
 

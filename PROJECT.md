@@ -17,7 +17,8 @@ Website.
 # Requirements
 
 - Follow `reference/brief.md`, with the direction decision below.
-- No fabricated stats, testimonials, client logos or capability claims; process steps and technology items are "to confirm" with the client.
+- No fabricated stats, testimonials, client logos or capability claims; process steps are "to confirm" with the client.
+- **No technology-based management messaging** (user decision 2026-12-12): no digital timekeeping, GPS/geofencing, scheduling software, reporting dashboards, tablets, handhelds or scanners in copy, imagery briefs or illustrations. This overrides brief §8.6's "allow for future integration" list. Accountability is presented through people and supervision.
 - No fake backend / simulated form success; integrations needing configuration must be identified.
 - Every missing photo/video is a clearly labelled placeholder (`MediaPlaceholder`) stating what the final asset should show.
 - Localhost only for now (dev server port 3100).
@@ -50,7 +51,7 @@ Next.js 16.5 (App Router, `src/`), React 19.3, TypeScript, Tailwind CSS 4.3, in 
 - Reveal (`components/reveal.tsx`, rendered in `page.tsx`): CSS hides `[data-reveal]` once `html.js` is set; an IntersectionObserver fades each element up (30px, 0.5s, power2.out) the moment it enters view, staggering 0.12s only among siblings, matching Array's timing (measured). Must live inside each page so it runs after that page hydrates (in the layout it mutated un-hydrated nodes). A global stagger across everything entering at once caused ~0.85s delays after fast scrolls; per-group stagger fixed it.
 - **Solution card media** (`components/solution-media.tsx`): designer video if `video` is set on the solution in `lib/site.ts`, else an animated stand-in illustration, else a placeholder. Array's product cards (checked 2026-12-12) are looping WebM videos of isometric illustrations: muted/loop/playsInline, preload none, lazy-loaded near the viewport, paused off screen, no hover effect.
   - `CardVideo` reproduces that behaviour (verified with a test clip: no request until near, plays when visible, pauses when away, never autoplays with reduced motion). **To add a video:** put `<slug>.webm` / `.mp4` / `-poster.jpg` in `site/public/media/solutions/` and add `video: { webm, mp4, poster }` to that solution.
-  - Stand-in illustrations (`components/illustrations/`, keyframes in `app/illustrations.css`): cleaning = shine sweep + sparkles + bubbles; fleet = car drives the lane and parks in the open stall; inventory = checklist ticks + badges + scan beam; guest services = greeter points, bubble pops, sign arrow nudges; flexible workforce = demand bars wave, extra team members join at peaks (labelled Illustrative). Pure SVG/CSS; `IlloFrame` pauses them off screen; reduced motion shows a static resting frame.
+  - Stand-in illustrations (`components/illustrations/`, keyframes in `app/illustrations.css`): cleaning = shine sweep + sparkles + bubbles; fleet = car drives the lane and parks in the open stall; inventory = checklist ticks + badges as each vehicle is counted; guest services = greeter points, bubble pops, sign arrow nudges; flexible workforce = demand bars wave, extra team members join at peaks (labelled Illustrative). Pure SVG/CSS; `IlloFrame` pauses them off screen; reduced motion shows a static resting frame.
 - Footer year is a literal (Next 16 flags `new Date()` during prerender).
 
 # External Services
@@ -63,6 +64,7 @@ From the brief only: services and their descriptions, navigation structure, audi
 
 # Important Decisions
 
+- **2026-12-12, no technology messaging:** user asked to remove anything about managing through technology. Removed the inventory illustration's scanner beam and the "handheld" / "tablet" photo briefs; nothing else on the site referenced technology.
 - **2026-12-12, brand:** user supplied the official logo and palette (Midnight Navy #081C49, Sky Blue #00A3ED, Graphite #343840, Platinum #E8EDF2, White). Replaced the temporary wordmark and the lime accent. Sky Blue is too light for text on white, so accent words use a derived deeper sky #0080BD.
 - **2026-12-12, design direction (second decision, supersedes the first):** after seeing v0.1 the user asked to mimic Array almost exactly. v0.2 mirrors Array's structure and style; brand, copy and imagery stay Smart Auto's own; no invented stats/logos/testimonials (placeholders).
 - **2026-12-12, design direction (first decision, superseded):** Array's live site (captured that day) is a conventional SaaS layout (gradient hero, rounded icon cards, pills, IBM Plex Sans) that conflicts with the brief's avoid list. User chose: **the brief's editorial direction leads; Array contributes structure/UX only** (split mega-menu, text + media hero, positioning, section order, animated headline, footer IA). See `reference/design-system.md` §2.

@@ -60,4 +60,4 @@ Array-style looping card videos via `CardVideo` (lazy, plays only on screen). Un
 
 ## Content rules
 
-No fabricated stats, testimonials, client logos or capabilities. Approach steps and accountability/technology items are "to confirm". Every missing asset is a `MediaPlaceholder` with a brief of what the final asset should show.
+No fabricated stats, testimonials, client logos or capabilities. Approach steps are "to confirm". **No technology-based management messaging** (no timekeeping/GPS/scheduling/reporting tech, tablets, handhelds or scanners), per the user 2026-12-12. Every missing asset is a `MediaPlaceholder` with a brief of what the final asset should show.

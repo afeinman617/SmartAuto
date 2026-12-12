@@ -124,7 +124,7 @@ export function FleetIllo() {
   );
 }
 
-/* 03 · Inventory Support: checklist ticks off as a scan beam passes the vehicles */
+/* 03 · Inventory Support: checklist ticks off as each vehicle is counted */
 export function InventoryIllo() {
   const rows = [58, 82, 106, 130];
   return (
@@ -165,7 +165,6 @@ export function InventoryIllo() {
         </g>
       ))}
       <line x1="150" y1="138" x2="300" y2="138" stroke="#DCE2E9" strokeWidth="2" />
-      <rect className="illo-scan" x="152" y="88" width="4" height="46" rx="2" fill={SKY} opacity="0.7" />
     </svg>
   );
 }

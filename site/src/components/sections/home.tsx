@@ -227,7 +227,7 @@ export function AccountabilityBanner() {
             <MediaPlaceholder
               kind="Photo"
               tone="dark"
-              brief="Supervisor reviewing a shift checklist on a tablet beside a ready line"
+              brief="Supervisor walking the ready line with a crew lead at shift start"
               className="absolute inset-0"
             />
           </div>

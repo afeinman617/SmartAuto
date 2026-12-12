@@ -60,7 +60,7 @@
   58%, 100% { opacity: 0; }
 }
 
-/* 03 Inventory: checks draw in, badges pop, scan beam sweeps */
+/* 03 Inventory: checks draw in, badges pop as each vehicle is counted */
 .illo-check {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
@@ -81,16 +81,6 @@
   12% { transform: scale(1); }
   83% { transform: scale(1); opacity: 1; }
   93%, 100% { transform: scale(0.6); opacity: 0; }
-}
-.illo-scan {
-  opacity: 0;
-  animation: illo-scan 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes illo-scan {
-  0% { transform: translateX(0); opacity: 0; }
-  6% { opacity: 0.75; }
-  55% { transform: translateX(142px); opacity: 0.75; }
-  62%, 100% { transform: translateX(142px); opacity: 0; }
 }
 
 /* 04 Guest services: arm points, sign arrow nudges, bubble pops */
