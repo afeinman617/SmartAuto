@@ -12,6 +12,8 @@ export type Solution = {
   /** Designer card video (Array-style loop). Files go in public/media/solutions/. When set, it
    *  replaces the animated stand-in illustration on the solution card. */
   video?: { webm?: string; mp4?: string; poster?: string };
+  /** Static card image (used when there is no video). Files go in public/media/illustrations/. */
+  image?: { src: string };
   primary?: boolean;
 };
 
@@ -22,6 +24,7 @@ export const solutions: Solution[] = [
     title: "Vehicle Cleaning & Preparation",
     short: "Interior and exterior cleaning, vacuuming, vehicle preparation and rental-ready production support.",
     imageBrief: "Crew detailing vehicle interiors on a cleaning line",
+    image: { src: "/media/illustrations/vehicle-cleaning.webp" },
     primary: true,
   },
   {

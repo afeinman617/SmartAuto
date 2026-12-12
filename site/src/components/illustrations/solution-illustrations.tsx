@@ -1,5 +1,6 @@
 /*
-  Animated stand-in illustrations for the five solution cards (Smart Auto palette).
+  Animated stand-in illustrations for the solution cards (Vehicle Cleaning uses a static
+  image instead, set in lib/site.ts) (Smart Auto palette).
   Pure SVG + CSS keyframes (see app/illustrations.css). Each element's base style is the
   "resting" frame, so reduced motion shows a complete static picture.
   Replace any of these with a designer video by adding `video` to the solution in lib/site.ts.
@@ -32,110 +33,6 @@ function Person({ x, y, color, scale = 1, className }: { x: number; y: number; c
       <circle cx="0" cy="-14" r="8" fill={color} />
       <path d="M-13 14 Q-13 -2 0 -2 Q13 -2 13 14 Z" fill={color} />
     </g>
-  );
-}
-
-/* 01 · Vehicle Cleaning & Preparation
-   Base art: the user-supplied illustration (public/media/illustrations/vehicle-cleaning.webp,
-   original in reference/). Animated overlay drawn in the image's own 1672x941 coordinates:
-   a light shine sweeps the car (screen blend, so white areas stay white), sparkles twinkle,
-   bubbles rise from the existing cluster, a glint circles under the hood cloth, and dust is
-   drawn into the vacuum nozzle. */
-export function CleaningIllo() {
-  const carOutline =
-    "300,430 345,350 470,300 610,268 770,262 905,288 1050,360 1205,425 1312,505 1335,625 1300,705 1150,765 1000,825 870,835 760,800 620,705 420,625 315,545";
-  const sparkle = (x: number, y: number, r: number) =>
-    `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
-  return (
-    <svg viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" className="size-full" aria-hidden="true">
-      <image href="/media/illustrations/vehicle-cleaning.webp" x="0" y="0" width="1672" height="941" />
-      <defs>
-        <clipPath id="ic2-car">
-          <polygon points={carOutline} />
-        </clipPath>
-        <linearGradient id="ic2-band" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#fff" stopOpacity="0" />
-          <stop offset="0.5" stopColor="#fff" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#fff" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* shine sweep over the car body */}
-      <g clipPath="url(#ic2-car)" style={{ mixBlendMode: "screen" }}>
-        <polygon className="ic2-shine" points="120,200 300,200 160,900 -20,900" fill="url(#ic2-band)" />
-      </g>
-
-      {/* twinkles on top of the existing sparkles, plus a few new glints */}
-      {[
-        [480, 235, 34, "#00A3ED", 0],
-        [985, 226, 30, "#081C49", 0.6],
-        [1028, 530, 26, "#FFFFFF", 1.1],
-        [996, 552, 16, "#FFFFFF", 1.6],
-        [1170, 600, 18, "#FFFFFF", 0.3],
-        [560, 300, 14, "#FFFFFF", 2.0],
-      ].map(([x, y, r, c, d]) => (
-        <path
-          key={`${x}-${y}`}
-          className="ic2-twinkle"
-          style={{ animationDelay: `${d}s`, transformOrigin: `${x}px ${y}px` }}
-          d={sparkle(x as number, y as number, r as number)}
-          fill={c as string}
-        />
-      ))}
-
-      {/* bubbles rising from the cluster above the roof */}
-      {[
-        [742, 250, 22, 0],
-        [800, 262, 15, 0.8],
-        [705, 268, 12, 1.6],
-        [835, 245, 18, 2.3],
-      ].map(([x, y, r, d]) => (
-        <circle
-          key={`${x}`}
-          className="ic2-bubble"
-          style={{ animationDelay: `${d}s` }}
-          cx={x}
-          cy={y}
-          r={r}
-          fill="rgba(0,163,237,0.12)"
-          stroke="#00A3ED"
-          strokeWidth="4"
-        />
-      ))}
-
-      {/* glint circling under the cloth on the hood */}
-      <ellipse
-        className="ic2-wipe"
-        cx="1098"
-        cy="528"
-        rx="62"
-        ry="24"
-        fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="5"
-        strokeLinecap="round"
-        pathLength={1}
-      />
-
-      {/* dust drawn into the vacuum nozzle */}
-      {[
-        [720, 700, 0],
-        [700, 735, 0.35],
-        [745, 680, 0.7],
-        [690, 690, 1.05],
-        [735, 725, 1.4],
-      ].map(([x, y, d]) => (
-        <circle
-          key={`d${x}-${y}`}
-          className="ic2-dust"
-          style={{ animationDelay: `${d}s`, ["--dx" as string]: `${652 - (x as number)}px`, ["--dy" as string]: `${640 - (y as number)}px` }}
-          cx={x}
-          cy={y}
-          r="5"
-          fill="#9AA3AE"
-        />
-      ))}
-    </svg>
   );
 }
 
@@ -296,7 +193,6 @@ export function FlexIllo() {
 }
 
 export const solutionIllustrations: Record<string, () => React.ReactElement> = {
-  "vehicle-cleaning-preparation": CleaningIllo,
   "fleet-movement": FleetIllo,
   "inventory-support": InventoryIllo,
   "customer-guest-services": GuestIllo,
