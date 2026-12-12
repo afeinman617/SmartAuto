@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Wordmark } from "./wordmark";
+import { Logo } from "./logo";
 import { nav } from "@/lib/site";
 
 // Footer (Array pattern): navy gradient, four labelled link columns, legal row.
@@ -10,11 +10,11 @@ export function SiteFooter() {
     { label: "Accessibility Statement", href: "/accessibility" },
   ];
   return (
-    <footer className="bg-[linear-gradient(180deg,#123a8a_0%,#0a2254_45%,#08133f_100%)] text-white">
+    <footer className="bg-[linear-gradient(180deg,#0b2d6e_0%,#081c49_45%,#050f2b_100%)] text-white">
       <div className="container-site grid gap-12 pb-16 pt-16 lg:grid-cols-[1fr_3fr]">
         <div>
-          <Link href="/" aria-label="Smart Auto, home">
-            <Wordmark tone="dark" />
+          <Link href="/" aria-label="Smart Auto Workforce Solutions, home" className="inline-block">
+            <Logo tone="dark" className="h-[64px] w-auto" />
           </Link>
           <p className="mt-5 max-w-[30ch] text-[14px] leading-6 text-white/75">
             Automotive workforce solutions for rental car, airport and fleet operations.
@@ -40,7 +40,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-4 py-6 text-[12.5px] sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-white/80">&copy; 2026 Smart Auto. All rights reserved.</p>
+          <p className="text-white/80">&copy; 2026 Smart Auto Workforce Solutions. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-3 gap-y-2 font-medium">
             {legal.map((l, i) => (
               <li key={l.href} className="flex items-center gap-3">

@@ -6,8 +6,8 @@ type Variant = "navy" | "accent" | "white";
 type Props = ComponentProps<typeof Link> & { variant?: Variant; size?: "md" | "lg" };
 
 const variants: Record<Variant, string> = {
-  navy: "bg-navy text-white shadow-[var(--shadow-pill)] hover:bg-[#0d2b69]",
-  accent: "bg-accent text-navy hover:bg-[#b5ef4f]",
+  navy: "bg-navy text-white shadow-[var(--shadow-pill)] hover:bg-[#0b2660]",
+  accent: "bg-accent text-navy hover:bg-[#19b0f2]",
   white: "bg-white text-navy shadow-[var(--shadow-soft)] ring-1 ring-line hover:ring-navy/30",
 };
 

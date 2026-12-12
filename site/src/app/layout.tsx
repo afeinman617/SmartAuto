@@ -10,8 +10,8 @@ const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight
 
 export const metadata: Metadata = {
   title: {
-    default: "Smart Auto | Automotive Workforce Solutions",
-    template: "%s | Smart Auto",
+    default: "Smart Auto Workforce Solutions | Automotive Workforce Solutions",
+    template: "%s | Smart Auto Workforce Solutions",
   },
   description:
     "Smart Auto delivers specialized automotive workforce solutions for rental car, airport and fleet operations: vehicle cleaning and preparation, fleet movement, inventory support, guest services and flexible staffing.",

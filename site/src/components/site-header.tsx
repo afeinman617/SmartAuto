@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Wordmark } from "./wordmark";
+import { Logo } from "./logo";
 import { PillLink } from "./ui/pill-link";
 import { contactHref, nav } from "@/lib/site";
 
@@ -67,8 +67,8 @@ export function SiteHeader() {
       <header className="sticky top-0 z-50">
         <div aria-hidden="true" className="absolute inset-0 border-b border-line/70 bg-white/85 backdrop-blur-md" />
         <div className="container-site relative flex h-[68px] items-center justify-between lg:h-[76px]">
-          <Link href="/" onClick={closeAll} aria-label="Smart Auto, home" className="shrink-0">
-            <Wordmark />
+          <Link href="/" onClick={closeAll} aria-label="Smart Auto Workforce Solutions, home" className="shrink-0">
+            <Logo priority className="h-[42px] w-auto lg:h-[54px]" />
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
@@ -109,7 +109,7 @@ export function SiteHeader() {
                     <div
                       id={`menu-${i}`}
                       inert={!isOpen}
-                      className={`absolute left-0 top-[calc(100%+14px)] w-[640px] overflow-hidden rounded-[10px] border border-line bg-white shadow-[0_18px_48px_rgba(10,34,84,0.14)] transition-[opacity,transform,visibility] duration-300 ease-out ${
+                      className={`absolute left-0 top-[calc(100%+14px)] w-[640px] overflow-hidden rounded-[10px] border border-line bg-white shadow-[0_18px_48px_rgba(8,28,73,0.14)] transition-[opacity,transform,visibility] duration-300 ease-out ${
                         i >= 2 ? "lg:-left-40" : ""
                       } ${isOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1.5 opacity-0"}`}
                     >
@@ -119,7 +119,7 @@ export function SiteHeader() {
                         <Link
                           href={group.introHref}
                           onClick={closeAll}
-                          className="border-r border-line bg-[linear-gradient(180deg,#fff,#f8fafc)] p-5 text-[16px] font-semibold leading-6 text-navy hover:bg-slate-50"
+                          className="border-r border-line bg-[linear-gradient(180deg,#fff,#f4f6f9)] p-5 text-[16px] font-semibold leading-6 text-navy hover:bg-slate-50"
                         >
                           {group.intro[0]}
                           <span className="text-accent-ink">{group.intro[1]}</span>

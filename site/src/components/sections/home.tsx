@@ -56,7 +56,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] shadow-[0_24px_60px_rgba(10,34,84,0.22)]" data-reveal>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] shadow-[0_24px_60px_rgba(8,28,73,0.22)]" data-reveal>
           <MediaPlaceholder
             kind="Video"
             tone="dark"
@@ -115,7 +115,7 @@ export function FlexibleWorkforce() {
     { title: "Special Projects", text: "Teams for fleet defleets, transfers, audits and new-location openings." },
   ];
   return (
-    <section aria-labelledby="flex-title" className="bg-[linear-gradient(#f8fafc,#f1f5f9)] pb-[60px] pt-[74px]">
+    <section aria-labelledby="flex-title" className="bg-[linear-gradient(#f4f6f9,#e8edf2)] pb-[60px] pt-[74px]">
       <div className="container-site">
         <h2 id="flex-title" className="h-section text-center text-navy" data-reveal>
           A Workforce That <WordRotator words={["Flexes", "Scales", "Adapts"]} /> With Demand.
@@ -211,7 +211,7 @@ export function AccountabilityBanner() {
       <div className="container-site">
         <div
           data-reveal
-          className="relative grid overflow-hidden rounded-[10px] bg-[linear-gradient(100deg,#0c2a6b_0%,#0a2254_40%,#05070f_100%)] text-white md:grid-cols-[1.25fr_1fr]"
+          className="relative grid overflow-hidden rounded-[10px] bg-[linear-gradient(100deg,#0b2d6e_0%,#081c49_40%,#050f2b_100%)] text-white md:grid-cols-[1.25fr_1fr]"
         >
           <div className="p-8 sm:p-14">
             <h2 id="banner-title" className="text-[clamp(1.75rem,2.8vw,2.375rem)] font-bold leading-[1.2] tracking-[-0.02em]">
@@ -253,7 +253,7 @@ export function Solutions() {
             <li
               key={s.slug}
               data-reveal
-              className="flex w-full flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_10px_30px_rgba(10,34,84,0.08)] ring-1 ring-line/70 sm:w-[calc(50%-8px)] lg:w-[326px]"
+              className="flex w-full flex-col overflow-hidden rounded-[14px] bg-white shadow-[0_10px_30px_rgba(8,28,73,0.08)] ring-1 ring-line/70 sm:w-[calc(50%-8px)] lg:w-[326px]"
             >
               <MediaPlaceholder kind="Illustration" brief={s.imageBrief} className="h-[180px]" />
               <div className="flex flex-1 flex-col p-5">
@@ -434,7 +434,7 @@ export function CtaBox() {
     <section aria-labelledby="cta-title" className="bg-white px-2 py-20">
       <div
         data-reveal
-        className="relative mx-auto max-w-[1424px] overflow-hidden rounded-[10px] bg-[linear-gradient(90deg,#2347a8_0%,#163a8f_45%,#0a2254_100%)] px-6 py-20 text-white sm:px-12"
+        className="relative mx-auto max-w-[1424px] overflow-hidden rounded-[10px] bg-[linear-gradient(90deg,#00a3ed_0%,#0566b8_42%,#081c49_100%)] px-6 py-20 text-white sm:px-12"
       >
         <div
           aria-hidden="true"

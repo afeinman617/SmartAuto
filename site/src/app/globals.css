@@ -2,29 +2,30 @@
 
 /* ==========================================================================
    Smart Auto design tokens, v0.2 (Array-mirroring layout; see
-   reference/design-system.md). Navy base + Smart Auto lime accent.
+   reference/design-system.md). Smart Auto brand palette (2026-12-12): Midnight Navy #081C49, Sky Blue #00A3ED,
+   Graphite #343840, Platinum #E8EDF2, White. Other values are tints/shades of these.
    ========================================================================== */
 @theme {
-  --color-navy: #0a2254;        /* headings, primary buttons, nav text */
-  --color-navy-deep: #08133f;   /* footer / dark banner ends */
-  --color-ink: #221f1f;         /* body text */
-  --color-muted: #475569;       /* secondary text */
-  --color-accent: #a3e635;      /* fills: announcement + banner buttons, arrow badges */
-  --color-accent-ink: #4d7c0f;  /* accent words in headings on light (AA large) */
-  --color-accent-tint: #f3fbe4; /* icon tiles */
-  --color-accent-line: #d6efa8;
-  --color-navy-tint: #eef3fb;
-  --color-navy-line: #d5e0f2;
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-line: #e5e9f0;
+  --color-navy: #081c49;        /* Midnight Navy: headings, primary buttons, nav text */
+  --color-navy-deep: #050f2b;   /* navy shade: footer / dark banner ends */
+  --color-ink: #343840;         /* Graphite: body text */
+  --color-muted: #5b616b;       /* graphite tint: secondary text (6:1 on white) */
+  --color-accent: #00a3ed;      /* Sky Blue: fills, icons, accents on navy */
+  --color-accent-ink: #0080bd;  /* deeper sky for accent words on light (sky itself is 2.9:1 on white) */
+  --color-accent-tint: #e6f6fd; /* sky tint: icon tiles */
+  --color-accent-line: #b8e4f9;
+  --color-navy-tint: #eaeef5;
+  --color-navy-line: #cbd4e3;
+  --color-slate-50: #f4f6f9;   /* light platinum: alternating sections */
+  --color-slate-100: #e8edf2;  /* Platinum */
+  --color-line: #dce2e9;       /* platinum shade: card borders */
 
   --font-sans: var(--font-plex), "Helvetica Neue", Arial, sans-serif;
 
   --radius-card: 14px;
-  --shadow-card: 0 1px 2px rgba(10, 34, 84, 0.04), 0 8px 24px rgba(10, 34, 84, 0.06);
-  --shadow-pill: 0 6px 18px rgba(10, 34, 84, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --shadow-soft: 0 2px 6px rgba(10, 34, 84, 0.08), 0 10px 24px rgba(10, 34, 84, 0.08);
+  --shadow-card: 0 1px 2px rgba(8, 28, 73, 0.04), 0 8px 24px rgba(8, 28, 73, 0.06);
+  --shadow-pill: 0 6px 18px rgba(8, 28, 73, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 2px 6px rgba(8, 28, 73, 0.08), 0 10px 24px rgba(8, 28, 73, 0.08);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -66,14 +67,14 @@ html.is-locked {
   overflow: hidden;
 }
 
-/* Hero: soft colour field (pastel light) like Array's, tuned to navy/lime */
+/* Hero: soft colour field like Array's, in sky / navy tints over platinum */
 .hero-field {
   background:
-    radial-gradient(38% 55% at 18% 18%, rgba(196, 181, 253, 0.45), transparent 70%),
-    radial-gradient(30% 45% at 44% 8%, rgba(125, 211, 252, 0.45), transparent 70%),
-    radial-gradient(35% 50% at 82% 14%, rgba(199, 210, 254, 0.55), transparent 70%),
-    radial-gradient(40% 50% at 70% 85%, rgba(217, 249, 157, 0.35), transparent 70%),
-    linear-gradient(#f8fafc, #f1f5f9);
+    radial-gradient(38% 55% at 18% 18%, rgba(8, 28, 73, 0.08), transparent 70%),
+    radial-gradient(30% 45% at 44% 8%, rgba(0, 163, 237, 0.22), transparent 70%),
+    radial-gradient(35% 50% at 82% 14%, rgba(0, 163, 237, 0.14), transparent 70%),
+    radial-gradient(40% 50% at 70% 85%, rgba(0, 163, 237, 0.12), transparent 70%),
+    linear-gradient(#f4f6f9, #e8edf2);
 }
 
 /* Logo strip marquee (content rendered twice; second copy aria-hidden) */

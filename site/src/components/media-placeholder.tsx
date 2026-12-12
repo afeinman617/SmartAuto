@@ -19,8 +19,8 @@ export function MediaPlaceholder({ kind = "Photo", brief, tone = "light", classN
       aria-label={`Placeholder ${kind.toLowerCase()}: ${brief}`}
       className={`${/\babsolute\b/.test(className) ? "" : "relative"} flex flex-col items-center justify-center gap-2 overflow-hidden text-center ${
         dark
-          ? "bg-[linear-gradient(135deg,#1c2a4a,#0b1430)] text-white/80"
-          : "bg-[repeating-linear-gradient(135deg,#eef2f7_0_12px,#e8edf4_12px_24px)] text-muted"
+          ? "bg-[linear-gradient(135deg,#14306a,#081c49)] text-white/80"
+          : "bg-[repeating-linear-gradient(135deg,#f0f3f7_0_12px,#e8edf2_12px_24px)] text-muted"
       } ${className}`}
     >
       <Icon aria-hidden="true" className={compact ? "size-5 opacity-60" : "size-8 opacity-60"} strokeWidth={1.4} />

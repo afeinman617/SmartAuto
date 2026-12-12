@@ -28,7 +28,7 @@ Rental car executives, airport managers, city managers, regional operations mana
 
 # Design Direction
 
-`reference/design-system.md` **v0.2**: mirrors Array's layout, components, IBM Plex Sans typography and interactions; navy base with Smart Auto lime accent (instead of Array's gold); Smart Auto copy, temporary wordmark and labelled placeholders for all imagery, logos and figures. v0.1 (editorial ivory/carbon) is in git history.
+`reference/design-system.md` **v0.2**: mirrors Array's layout, components, IBM Plex Sans typography and interactions; **official Smart Auto brand palette and logo (supplied 2026-12-12)**: Midnight Navy #081C49, Sky Blue #00A3ED, Graphite #343840, Platinum #E8EDF2, White; Smart Auto copy and labelled placeholders for all imagery, logos and figures. v0.1 (editorial ivory/carbon) is in git history.
 
 # Pages
 
@@ -46,7 +46,7 @@ Next.js 16.5 (App Router, `src/`), React 19.3, TypeScript, Tailwind CSS 4.3, in 
 
 - `site/src/app/globals.css`: `@theme` tokens + `container-site`, `h-hero`, `h-section`, `.hero-field` (pastel colour field), marquee and reveal CSS.
 - `site/src/lib/site.ts`: solutions (title, one-liner, short CTA label, image brief) and the four nav groups (intro text with highlighted phrase + links). Header, footer and homepage read from here.
-- Components: `AnnouncementBar`, `SiteHeader` (blur on a sibling layer so the fixed mobile panel isn't trapped), `SiteFooter`, `sections/home.tsx` (all homepage sections), `ui/PillLink`, `ui/IconTile`, `ui/SectionHeading`, `WordRotator`, `RevealOnScroll`, `MediaPlaceholder`, `Wordmark`.
+- Components: `AnnouncementBar`, `SiteHeader` (blur on a sibling layer so the fixed mobile panel isn't trapped), `SiteFooter`, `sections/home.tsx` (all homepage sections), `ui/PillLink`, `ui/IconTile`, `ui/SectionHeading`, `WordRotator`, `RevealOnScroll`, `MediaPlaceholder`, `Logo` (official logo via next/image; light + on-dark versions in `public/brand/`).
 - Reveal (`components/reveal.tsx`, rendered in `page.tsx`): CSS hides `[data-reveal]` once `html.js` is set; an IntersectionObserver fades each element up (30px, 0.5s, power2.out) the moment it enters view, staggering 0.12s only among siblings, matching Array's timing (measured). Must live inside each page so it runs after that page hydrates (in the layout it mutated un-hydrated nodes). A global stagger across everything entering at once caused ~0.85s delays after fast scrolls; per-group stagger fixed it.
 - Footer year is a literal (Next 16 flags `new Date()` during prerender).
 
@@ -60,6 +60,7 @@ From the brief only: services and their descriptions, navigation structure, audi
 
 # Important Decisions
 
+- **2026-12-12, brand:** user supplied the official logo and palette (Midnight Navy #081C49, Sky Blue #00A3ED, Graphite #343840, Platinum #E8EDF2, White). Replaced the temporary wordmark and the lime accent. Sky Blue is too light for text on white, so accent words use a derived deeper sky #0080BD.
 - **2026-12-12, design direction (second decision, supersedes the first):** after seeing v0.1 the user asked to mimic Array almost exactly. v0.2 mirrors Array's structure and style; brand, copy and imagery stay Smart Auto's own; no invented stats/logos/testimonials (placeholders).
 - **2026-12-12, design direction (first decision, superseded):** Array's live site (captured that day) is a conventional SaaS layout (gradient hero, rounded icon cards, pills, IBM Plex Sans) that conflicts with the brief's avoid list. User chose: **the brief's editorial direction leads; Array contributes structure/UX only** (split mega-menu, text + media hero, positioning, section order, animated headline, footer IA). See `reference/design-system.md` §2.
 - Stack per brief §11 (Next.js + TS + Tailwind + GSAP).
@@ -81,13 +82,13 @@ Do not copy Array's code, assets, logo or copy.
 # Current Issues
 
 - All imagery, the hero video and client logos are placeholders.
-- Wordmark is temporary; footer contact details missing.
+- Footer contact details missing. App icon is a stand-in "SA" monogram until a designer icon / vector logo exists (logo is a raster PNG).
 - Nav links point to pages not built yet (404).
-- Accent colour is lime (user may prefer Array's gold; asked 2026-12-12).
 
 # Next Tasks
 
-1. User review of the Array-style homepage; apply feedback (incl. accent colour choice).
+1. User review of the Array-style homepage with the new logo + palette; apply feedback.
+   Ask for a vector (SVG/AI) version of the logo for sharper rendering and a proper app icon.
 2. Inner pages in the same style: solutions ×5, approach, company, careers, contact (form with real validation; backend integration identified, not simulated).
 3. Real content from the client: logo, photos/video, contact details, confirmed process and capabilities.
 4. Lighthouse / accessibility pass, per-page metadata, OG image.
