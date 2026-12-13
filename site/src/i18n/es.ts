@@ -85,12 +85,13 @@ export const es: Dictionary = {
     },
   },
   hero: {
-    titleBefore: "El personal detrás de ",
-    titleAccent: "mejores operaciones",
-    text: "Smart Auto ofrece soluciones especializadas de personal automotriz que ayudan a las empresas a operar con eficiencia, adaptarse a la demanda cambiante y mantener sus flotas en movimiento.",
+    titleBefore: "Su flota no espera.",
+    titleAccent: "Su personal tampoco.",
+    text: "Cuando se acumulan las devoluciones y crece la fila en el mostrador, Smart Auto coloca limpiadores, conductores y encargados de lote capacitados justo donde los necesita.",
     primaryCta: "Conozca nuestras soluciones",
     secondaryCta: "Hablemos",
-    eyebrow: "Más que personal. Una extensión de su operación.",
+    eyebrow: "Más que personal",
+    chips: ["Limpieza de vehículos", "Movimiento de flota", "Atención al cliente"],
     sceneLabel: "Ilustración animada de una línea de entrega de renta: autos que llegan y se estacionan, un auto que sale y un miembro del equipo limpiando un auto en el área de lavado.",
   },
   flex: {

@@ -35,6 +35,8 @@ type SectionProps = { t: Dictionary; lang: Locale };
 
 const badge = (t: Dictionary, kind: keyof Dictionary["common"]["kinds"]) => `${t.common.placeholder} · ${t.common.kinds[kind]}`;
 
+const HERO_CHIP_ICONS: LucideIcon[] = [Sparkles, KeyRound, Handshake];
+
 /* 1 · Hero: full-width animated ready line (HeroScene) behind the headline; a white fade on
    the left (top on mobile) keeps the text readable. */
 export function Hero({ t, lang }: SectionProps) {
@@ -45,29 +47,46 @@ export function Hero({ t, lang }: SectionProps) {
       </div>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#fff_0%,#fff_55%,rgba(255,255,255,0.4)_72%,rgba(255,255,255,0)_85%)] lg:bg-[linear-gradient(90deg,#fff_0%,#fff_30%,rgba(255,255,255,0.88)_42%,rgba(255,255,255,0)_62%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#fff_0%,#fff_55%,rgba(255,255,255,0.4)_72%,rgba(255,255,255,0)_85%)] lg:bg-[linear-gradient(90deg,#fff_0%,#fff_40%,rgba(255,255,255,0.9)_52%,rgba(255,255,255,0)_68%)]"
       />
       <div className="container-site flex min-h-[640px] items-start pb-[320px] pt-14 lg:min-h-[680px] lg:items-center lg:pb-16 lg:pt-16">
-        <div className="max-w-[540px]">
-          <p className="inline-flex items-center gap-2 rounded-full bg-accent-tint px-3.5 py-1.5 text-[13px] font-semibold text-accent-ink ring-1 ring-accent-line" data-reveal>
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+        <div className="max-w-[640px]">
+          <p className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.16em] text-accent-ink" data-reveal>
+            <span aria-hidden="true" className="h-[3px] w-8 rounded-full bg-accent" />
             {t.hero.eyebrow}
           </p>
-          <h1 id="hero-title" className="mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-navy" data-reveal>
-            {t.hero.titleBefore}
-            <span className="text-accent-ink">{t.hero.titleAccent}</span>
+          <h1
+            id="hero-title"
+            className="mt-5 text-[clamp(2.3rem,3.5vw,3.1rem)] font-bold leading-[1.06] tracking-[-0.035em] text-navy"
+            data-reveal
+          >
+            <span className="block lg:whitespace-nowrap">{t.hero.titleBefore}</span>
+            <span className="block text-accent-ink lg:whitespace-nowrap">{t.hero.titleAccent}</span>
           </h1>
-          <p className="mt-6 max-w-[480px] text-[17px] leading-7 text-ink" data-reveal>
+          <p className="mt-7 max-w-[500px] border-l-[3px] border-accent pl-5 text-[18px] leading-[1.65] text-ink" data-reveal>
             {t.hero.text}
           </p>
           <div className="mt-9 flex flex-wrap gap-3" data-reveal>
-            <PillLink href={href(lang, "/solutions")} className="h-[52px] px-7">
+            <PillLink href={href(lang, "/solutions")} className="h-[54px] px-8">
               {t.hero.primaryCta}
             </PillLink>
-            <PillLink href={href(lang, "/contact")} variant="white" className="h-[52px] px-7">
+            <PillLink href={href(lang, "/contact")} variant="white" className="h-[54px] px-8">
               {t.hero.secondaryCta}
             </PillLink>
           </div>
+          <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3" data-reveal>
+            {t.hero.chips.map((chip, i) => {
+              const Icon = HERO_CHIP_ICONS[i];
+              return (
+                <li key={chip} className="flex items-center gap-2.5 text-[14.5px] font-semibold text-navy">
+                  <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-white text-accent-ink shadow-[0_4px_14px_rgba(8,28,73,0.12)] ring-1 ring-line">
+                    <Icon className="size-[18px]" strokeWidth={1.8} />
+                  </span>
+                  {chip}
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

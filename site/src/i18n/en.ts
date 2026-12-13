@@ -81,12 +81,13 @@ export const en = {
     },
   },
   hero: {
-    titleBefore: "The Workforce Behind ",
-    titleAccent: "Better Operations",
-    text: "Smart Auto delivers specialized automotive workforce solutions that help businesses operate efficiently, adapt to changing demand and keep their fleets moving.",
+    titleBefore: "Your fleet doesn’t wait.",
+    titleAccent: "Neither does your workforce.",
+    text: "When returns pile up and the counter line grows, Smart Auto puts trained cleaners, drivers and lot attendants exactly where you need them.",
     primaryCta: "Explore Our Solutions",
     secondaryCta: "Let’s Talk",
-    eyebrow: "More than staffing. An extension of your operations.",
+    eyebrow: "More than staffing",
+    chips: ["Vehicle cleaning", "Fleet movement", "Guest services"],
     sceneLabel: "Animated illustration of a rental ready line: cars driving in and parking, a car leaving and a crew member cleaning a car in the wash bay.",
   },
   flex: {
