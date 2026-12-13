@@ -21,7 +21,7 @@ const PATH_OUT = "M84 142 L84 118 C84 100 92 92 112 92 L380 92";
 /* Top-down sedan traced from the user-supplied silhouette (2026-12-12): body with
    windshield, side and rear windows, roof panel outline, mirrors and hood creases.
    Drawn nose-up, then rotated 90deg so the nose points +x (the motion-path direction). */
-function Car({ color, className, transform }: { color: string; className?: string; transform?: string }) {
+export function Car({ color, className, transform }: { color: string; className?: string; transform?: string }) {
   const light = color === "#FFFFFF" || color === "#C9D2DE";
   const glass = light ? "#8EA3BA" : SKY_LT;
   const body =

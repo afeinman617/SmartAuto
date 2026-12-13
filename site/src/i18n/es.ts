@@ -90,8 +90,8 @@ export const es: Dictionary = {
     text: "Smart Auto ofrece soluciones especializadas de personal automotriz que ayudan a las empresas a operar con eficiencia, adaptarse a la demanda cambiante y mantener sus flotas en movimiento.",
     primaryCta: "Conozca nuestras soluciones",
     secondaryCta: "Hablemos",
-    videoBrief: "Video principal: tomas aéreas y a nivel de suelo de la línea de entrega de un aeropuerto, con equipos limpiando y acomodando vehículos",
-    videoOverlay: ["Flotas siempre", "listas para rentar"],
+    eyebrow: "Más que personal. Una extensión de su operación.",
+    sceneLabel: "Ilustración animada de una línea de entrega de renta: autos que llegan y se estacionan, un auto que sale y un miembro del equipo limpiando un auto en el área de lavado.",
   },
   flex: {
     titleBefore: "Un personal que ",
@@ -104,16 +104,6 @@ export const es: Dictionary = {
       { title: "Proyectos especiales", text: "Equipos para retiros de flota, transferencias, auditorías y aperturas de nuevas sucursales." },
     ],
     cta: "Ver soluciones de personal flexible",
-  },
-  challenge: {
-    before: "Las operaciones de renta tienen un problema de ",
-    accent: "personal",
-    after: "",
-    items: [
-      "La demanda de renta cambia con las temporadas de viaje, los días festivos y los eventos, pero la mayoría de los planes de personal se hacen para un día promedio.",
-      "Cuando la limpieza o los traslados se atrasan, los vehículos no están listos y los clientes esperan en el mostrador autos que no se han preparado.",
-      "Reclutar, capacitar y retener al personal de primera línea aleja a los gerentes de dirigir la operación.",
-    ],
   },
   approach: {
     before: "El enfoque Smart Auto está diseñado para ",
@@ -157,27 +147,6 @@ export const es: Dictionary = {
       "Mano de obra general",
     ],
     cta: "Ver industrias",
-  },
-  positioning: {
-    title: "Más que personal. Una extensión de su operación.",
-    items: [
-      { title: "Integrados, no improvisados", text: "Nuestros equipos trabajan dentro de su operación, con sus estándares y sus horarios." },
-      { title: "A la medida de su demanda", text: "La cobertura crece en temporada alta y se reduce cuando baja el volumen." },
-      { title: "Un solo socio responsable", text: "Un socio para el reclutamiento, la asignación y la gestión diaria del personal." },
-    ],
-  },
-  partnership: {
-    title: "Una alianza que funciona para nuestra gente y nuestros clientes",
-    intro: "Cuando los equipos de primera línea tienen apoyo, las operaciones funcionan mejor. Smart Auto invierte en su gente para que los clientes reciban un servicio constante y confiable.",
-    peopleTitle: "El buen trabajo empieza con buena gente",
-    opsTitle: "Hecho para operaciones de renta",
-    peopleBriefs: [
-      "Miembros del equipo en turno en una agencia de renta",
-      "Nuevos empleados en una capacitación en el lugar de trabajo",
-      "Conductor y supervisor al inicio de un turno",
-    ],
-    careersCta: "Ver empleos",
-    solutionsCta: "Ver todas las soluciones",
   },
   cta: {
     title: "¿Listo para formar un mejor equipo?",

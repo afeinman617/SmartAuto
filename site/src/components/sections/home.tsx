@@ -1,30 +1,22 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
-  ArrowRight,
-  CalendarRange,
   Car,
   ClipboardCheck,
   Gauge,
   Handshake,
   HardHat,
   KeyRound,
-  Layers,
   PlaneTakeoff,
-  Puzzle,
   RefreshCw,
   Search,
   Send,
   Sparkles,
   SquareParking,
-  Timer,
-  TrendingUp,
   Truck,
   UserPlus,
-  Users,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { MediaPlaceholder } from "../media-placeholder";
+import { HeroScene } from "../illustrations/hero-scene";
 import { SolutionMedia } from "../solution-media";
 import { IconTile } from "../ui/icon-tile";
 import { PillLink } from "../ui/pill-link";
@@ -43,41 +35,39 @@ type SectionProps = { t: Dictionary; lang: Locale };
 
 const badge = (t: Dictionary, kind: keyof Dictionary["common"]["kinds"]) => `${t.common.placeholder} · ${t.common.kinds[kind]}`;
 
-/* 1 · Hero: soft colour field, headline + support left, rounded video card right */
+/* 1 · Hero: full-width animated ready line (HeroScene) behind the headline; a white fade on
+   the left (top on mobile) keeps the text readable. */
 export function Hero({ t, lang }: SectionProps) {
   return (
-    <section aria-labelledby="hero-title" className="hero-field">
-      <div className="container-site grid min-h-[620px] items-center gap-12 py-16 lg:min-h-[740px] lg:grid-cols-2 lg:gap-8 lg:py-0">
-        <div className="text-center lg:pr-6 lg:text-left">
-          <h1 id="hero-title" className="h-hero text-navy" data-reveal>
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-slate-100">
+      <div className="absolute inset-0 -z-20 max-lg:top-auto max-lg:h-[300px]">
+        <HeroScene label={t.hero.sceneLabel} />
+      </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#fff_0%,#fff_55%,rgba(255,255,255,0.4)_72%,rgba(255,255,255,0)_85%)] lg:bg-[linear-gradient(90deg,#fff_0%,#fff_30%,rgba(255,255,255,0.88)_42%,rgba(255,255,255,0)_62%)]"
+      />
+      <div className="container-site flex min-h-[640px] items-start pb-[320px] pt-14 lg:min-h-[680px] lg:items-center lg:pb-16 lg:pt-16">
+        <div className="max-w-[540px]">
+          <p className="inline-flex items-center gap-2 rounded-full bg-accent-tint px-3.5 py-1.5 text-[13px] font-semibold text-accent-ink ring-1 ring-accent-line" data-reveal>
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+            {t.hero.eyebrow}
+          </p>
+          <h1 id="hero-title" className="mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-navy" data-reveal>
             {t.hero.titleBefore}
             <span className="text-accent-ink">{t.hero.titleAccent}</span>
           </h1>
-          <p className="mx-auto mt-7 max-w-[600px] text-[16px] leading-6 text-navy lg:mx-0" data-reveal>
+          <p className="mt-6 max-w-[480px] text-[17px] leading-7 text-ink" data-reveal>
             {t.hero.text}
           </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start" data-reveal>
-            <PillLink href={href(lang, "/solutions")}>{t.hero.primaryCta}</PillLink>
-            <PillLink href={href(lang, "/contact")} variant="white">
+          <div className="mt-9 flex flex-wrap gap-3" data-reveal>
+            <PillLink href={href(lang, "/solutions")} className="h-[52px] px-7">
+              {t.hero.primaryCta}
+            </PillLink>
+            <PillLink href={href(lang, "/contact")} variant="white" className="h-[52px] px-7">
               {t.hero.secondaryCta}
             </PillLink>
           </div>
-        </div>
-
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[14px] shadow-[0_24px_60px_rgba(8,28,73,0.22)]" data-reveal>
-          <MediaPlaceholder
-            kind="Video"
-            badge={badge(t, "Video")}
-            tone="dark"
-            brief={t.hero.videoBrief}
-            compact
-            className="absolute inset-0 justify-end pb-6"
-          />
-          <p className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[15px] font-bold uppercase leading-snug tracking-[0.08em] text-white/90 sm:text-[19px]">
-            {t.hero.videoOverlay[0]}
-            <br />
-            {t.hero.videoOverlay[1]}
-          </p>
         </div>
       </div>
     </section>
@@ -116,38 +106,11 @@ export function FlexibleWorkforce({ t, lang }: SectionProps) {
   );
 }
 
-/* 4 · The problem: three icon cards */
-const CHALLENGE_ICONS: LucideIcon[] = [CalendarRange, Timer, Users];
-export function Challenge({ t }: SectionProps) {
-  return (
-    <section aria-labelledby="challenge-title" className="bg-white py-20">
-      <div className="container-site">
-        <SectionHeading
-          id="challenge-title"
-          before={t.challenge.before}
-          accent={t.challenge.accent}
-          after={t.challenge.after}
-          tone="ink"
-          className="max-w-[620px]"
-        />
-        <ul className="mx-auto mt-14 grid max-w-[1046px] gap-3 md:grid-cols-3">
-          {t.challenge.items.map((text, i) => (
-            <li key={text} data-reveal className="flex gap-4 rounded-[14px] border border-line bg-white p-7">
-              <IconTile icon={CHALLENGE_ICONS[i]} size="sm" />
-              <p className="text-[15.5px] leading-6 text-muted">{text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /* 5 · The Smart Auto Approach: five steps (to confirm with the company before publishing) */
 const STEP_ICONS: LucideIcon[] = [Search, UserPlus, Send, Gauge, RefreshCw];
 export function Approach({ t }: SectionProps) {
   return (
-    <section aria-labelledby="approach-title" className="bg-white pb-20">
+    <section aria-labelledby="approach-title" className="bg-white py-20">
       <div className="container-site">
         <SectionHeading
           id="approach-title"
@@ -298,101 +261,6 @@ export function Industries({ t, lang }: SectionProps) {
           <PillLink href={href(lang, "/company#industries")} className="h-[54px] px-8">
             {t.industries.cta}
           </PillLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* 9 · Positioning: "More than staffing" three centred cards */
-const POSITIONING_ICONS: LucideIcon[] = [Puzzle, TrendingUp, Layers];
-export function Positioning({ t }: SectionProps) {
-  return (
-    <section aria-labelledby="positioning-title" className="bg-white py-20">
-      <div className="container-site">
-        <SectionHeading id="positioning-title" before={t.positioning.title} className="max-w-[600px]" />
-        <ul className="mt-16 grid gap-6 md:grid-cols-3">
-          {t.positioning.items.map((it, i) => (
-            <li key={it.title} data-reveal className="rounded-[14px] border border-line bg-white px-8 py-9 text-center shadow-[var(--shadow-card)]">
-              <div className="flex justify-center">
-                <IconTile icon={POSITIONING_ICONS[i]} />
-              </div>
-              <h3 className="mt-5 text-[22px] font-medium tracking-[-0.02em] text-navy">{it.title}</h3>
-              <p className="mx-auto mt-2 max-w-[34ch] text-[15.5px] leading-6 text-ink">{it.text}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* 10 · People + clients: two columns of image cards */
-export function Partnership({ t, lang }: SectionProps) {
-  const featured = getSolutions(t, lang).filter((s) =>
-    ["vehicle-cleaning-preparation", "fleet-movement", "customer-guest-services"].includes(s.slug),
-  );
-  return (
-    <section aria-labelledby="partnership-title" className="bg-slate-50 py-20">
-      <div className="container-site">
-        <SectionHeading
-          id="partnership-title"
-          before={t.partnership.title}
-          className="max-w-[820px]"
-          intro={<span className="text-[18px] text-muted">{t.partnership.intro}</span>}
-        />
-        <div className="mx-auto mt-14 grid max-w-[1060px] gap-x-5 gap-y-4 md:grid-cols-2">
-          <h3 className="text-center text-[24px] font-semibold tracking-[-0.02em] text-navy md:order-1">{t.partnership.peopleTitle}</h3>
-          <h3 className="hidden text-center text-[24px] font-semibold tracking-[-0.02em] text-navy md:order-2 md:block">
-            {t.partnership.opsTitle}
-          </h3>
-
-          <div className="mt-8 grid gap-4 md:order-3">
-            {t.partnership.peopleBriefs.map((b) => (
-              <div key={b} data-reveal className="relative aspect-[3/2] overflow-hidden rounded-[12px] shadow-[var(--shadow-card)]">
-                <MediaPlaceholder kind="Photo" badge={badge(t, "Photo")} brief={b} className="absolute inset-0" />
-              </div>
-            ))}
-            <div className="mt-2 text-center">
-              <PillLink href={href(lang, "/careers")} className="h-[54px] px-10">
-                {t.partnership.careersCta}
-              </PillLink>
-            </div>
-          </div>
-
-          <h3 className="mt-10 text-center text-[24px] font-semibold tracking-[-0.02em] text-navy md:hidden">{t.partnership.opsTitle}</h3>
-          <div className="mt-8 grid gap-4 md:order-4">
-            {featured.map((s) => (
-              <Link
-                key={s.slug}
-                href={s.href}
-                data-reveal
-                className="group relative block aspect-[3/2] overflow-hidden rounded-[12px] shadow-[var(--shadow-card)]"
-              >
-                <MediaPlaceholder
-                  kind="Photo"
-                  badge={badge(t, "Photo")}
-                  tone="dark"
-                  brief={s.imageBrief}
-                  className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-[linear-gradient(transparent,rgba(5,9,25,0.75))] p-6 pt-16">
-                  <span>
-                    <span className="block text-[15px] font-semibold text-white/90">{s.tagline}</span>
-                    <span className="mt-1 block text-[26px] font-bold leading-tight tracking-[-0.02em] text-white">{s.title}</span>
-                  </span>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-accent text-navy transition-transform duration-300 group-hover:translate-x-1">
-                    <ArrowRight className="size-5" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                </span>
-              </Link>
-            ))}
-            <div className="mt-2 text-center">
-              <PillLink href={href(lang, "/solutions")} className="h-[54px] px-10">
-                {t.partnership.solutionsCta}
-              </PillLink>
-            </div>
-          </div>
         </div>
       </div>
     </section>

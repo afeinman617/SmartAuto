@@ -86,8 +86,8 @@ export const en = {
     text: "Smart Auto delivers specialized automotive workforce solutions that help businesses operate efficiently, adapt to changing demand and keep their fleets moving.",
     primaryCta: "Explore Our Solutions",
     secondaryCta: "Let’s Talk",
-    videoBrief: "Hero film: aerial and ground footage of an airport ready line, crews cleaning and staging vehicles",
-    videoOverlay: ["Keeping fleets", "rental-ready"],
+    eyebrow: "More than staffing. An extension of your operations.",
+    sceneLabel: "Animated illustration of a rental ready line: cars driving in and parking, a car leaving and a crew member cleaning a car in the wash bay.",
   },
   flex: {
     titleBefore: "A Workforce That ",
@@ -100,16 +100,6 @@ export const en = {
       { title: "Special Projects", text: "Teams for fleet defleets, transfers, audits and new-location openings." },
     ],
     cta: "See Flexible Workforce Solutions",
-  },
-  challenge: {
-    before: "Rental Operations Have a ",
-    accent: "Workforce",
-    after: " Problem",
-    items: [
-      "Rental demand swings with travel seasons, holidays and events, but most labor plans are built for an average day.",
-      "When cleaning or shuttling falls behind, vehicles sit unready and customers wait at the counter for cars that aren’t prepared.",
-      "Recruiting, training and retaining frontline staff pulls managers away from running the operation itself.",
-    ],
   },
   approach: {
     before: "The Smart Auto Approach Is Built to ",
@@ -153,27 +143,6 @@ export const en = {
       "General Labor",
     ],
     cta: "Explore Industries",
-  },
-  positioning: {
-    title: "More Than Staffing. An Extension of Your Operations.",
-    items: [
-      { title: "Embedded, Not Bolted On", text: "Our teams work inside your operation, to your standards and your schedule." },
-      { title: "Scaled to Your Demand", text: "Coverage expands for peak periods and contracts when volume settles." },
-      { title: "One Accountable Partner", text: "One partner for recruiting, deployment and day-to-day workforce management." },
-    ],
-  },
-  partnership: {
-    title: "A Partnership That Works for Our People and Our Clients",
-    intro: "When frontline teams are supported, operations run better. Smart Auto invests in its people so clients get consistent, dependable service.",
-    peopleTitle: "Good Work Starts With Good People",
-    opsTitle: "Built for Rental Operations",
-    peopleBriefs: [
-      "Team members on shift at a rental facility",
-      "New hires in an on-site training session",
-      "Driver and supervisor at the start of a shift",
-    ],
-    careersCta: "Explore Careers",
-    solutionsCta: "See All Solutions",
   },
   cta: {
     title: "Ready to Build a Better Workforce?",
